@@ -68,17 +68,21 @@ to a paper page, and `slides:` or `video:` once they exist.
 
 ## Publish
 
-GitHub serves a user site from the root of a public repository named `xinh3ng.github.io`.
-Copy this folder's contents there and push:
+The live site is https://xinh3ng.github.io, served by GitHub Pages from the root of `main` in the
+public repository `xinh3ng/xinh3ng.github.io`. That repository holds only the built-from files: copy
+this folder's contents into a clone of it and push. The clone commits as Xin Heng with the
+account's private noreply address, and pushes over SSH, which signs in as `xinh3ng`:
 
 ```bash
+git clone git@github.com:xinh3ng/xinh3ng.github.io.git ../xinh3ng.github.io   # first time only
+git -C ../xinh3ng.github.io config user.name "Xin Heng"
+git -C ../xinh3ng.github.io config user.email "22362993+xinh3ng@users.noreply.github.com"
 rsync -a --delete --exclude .git --exclude _site --exclude .jekyll-cache --exclude Gemfile.lock \
   githubio/ ../xinh3ng.github.io/
 cd ../xinh3ng.github.io && git add -A && git commit -m "Update site" && git push
 ```
 
-In that repository's Settings → Pages, set Source to "Deploy from a branch", branch `main`,
-folder `/ (root)`.
+Pages rebuilds a minute or two after each push.
 
 ## Checks before launch
 

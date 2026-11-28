@@ -6,6 +6,8 @@ description: "Chief Research Scientist at Tote AI. Agent research, AI for scienc
 # The repository GitHub Pages builds from; local builds need it for the RSS feed.
 repository: xinh3ng/xinh3ng.github.io
 url: "https://xinh3ng.github.io"
+# Google Search Console ownership check (HTML tag method).
+google_site_verification: "2T481FX1XLpyVPysdnbRqB3iZly17fBtmrVUzHap12s"
 baseurl: ""
 lang: en
 show_placeholders: false
