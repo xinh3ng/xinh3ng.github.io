@@ -1,8 +1,8 @@
 # Papers and articles without their own page, grouped. Papers with a page live in _papers/.
 economics:
   - year: 2026
-    authors: "Heng, X."
-    title: "Aggregate versus Per-Asset Nonlinear Impact in Multi-Asset Trading"
+    authors: "Heng, X. and Zhang, X. T."
+    title: "When Does Diversification Help? Aggregate versus Per-Asset Nonlinear Impact in Multi-Asset Trading"
     venue: SSRN
     note: Portfolio trading effectiveness under nonlinear market impact.
     url: "https://ssrn.com/abstract=7525561"
