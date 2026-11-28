@@ -1,0 +1,26 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+description: "Notes and takes by Xin Heng: quick calculations on new papers, and opinions on AI research."
+---
+<div class="wrap page-intro">
+  <h1>Blog</h1>
+  <p class="lede">Notes and takes on AI research, physics and economics.</p>
+  <dl class="kinds">
+    {%- for kind in site.post_kinds %}
+    <div><dt>{{ kind.name }}</dt><dd>{{ kind.line }}</dd></div>
+    {%- endfor %}
+  </dl>
+  <p class="small"><a href="{{ '/feed.xml' | relative_url }}">Subscribe by RSS</a></p>
+</div>
+
+<section class="wrap theme-section" aria-label="Posts">
+  {%- if site.posts.size > 0 %}
+  <ul class="post-list">
+    {%- for post in site.posts %}
+    {% include post-row.html post=post %}
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>

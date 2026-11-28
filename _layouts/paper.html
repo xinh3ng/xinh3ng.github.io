@@ -1,0 +1,112 @@
+---
+layout: default
+---
+{%- assign pdf_file = site.static_files | where: "path", page.pdf | first %}
+{%- assign heading = page.short_title | default: page.title %}
+{%- assign paper_talks = site.data.talks.talks | where: "paper", page.slug %}
+<article class="paper">
+  <header class="paper-head wrap">
+    <p class="crumb"><a href="{{ '/papers/' | relative_url }}">← All papers</a></p>
+    {% include paper-meta.html paper=page %}
+    <h1>{{ heading }}</h1>
+    <p class="byline">{% include authors.html authors=page.authors %}</p>
+    {%- if page.intro %}
+    <p class="paper-intro">{{ page.intro }}</p>
+    {%- endif %}
+    <div class="actions">
+      {%- if pdf_file %}
+      <a class="btn btn-primary" href="{{ page.pdf | relative_url }}">Read the paper (PDF)</a>
+      {%- endif %}
+      {%- if page.arxiv %}
+      <a class="btn" href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv</a>
+      {%- else %}
+      <a class="btn" href="https://doi.org/{{ page.doi }}">DOI</a>
+      {%- endif %}
+      <a class="btn" href="#cite">Cite</a>
+      {%- for talk in paper_talks %}
+      <a class="btn" href="{{ '/media/' | relative_url }}#talks">Talk · {{ talk.venue }}</a>
+      {%- endfor %}
+    </div>
+  </header>
+
+  {%- for item in page.highlights %}
+  {%- assign fig_file = nil %}
+  {%- if item.figure %}{% assign fig_file = site.static_files | where: "path", item.figure | first %}{% endif %}
+  <section class="highlight" aria-labelledby="result-{{ forloop.index }}">
+    <div class="wrap">
+      <p class="highlight-num">Result {{ forloop.index }}</p>
+      <h2 id="result-{{ forloop.index }}" class="highlight-headline">{{ item.headline }}</h2>
+    </div>
+    {%- if fig_file %}
+    <figure class="figure-1 wrap-figure">
+      <div class="figure-panel"><img src="{{ item.figure | relative_url }}" alt="{{ item.label }} of {{ heading | escape }}: {{ item.headline | escape }}"{% if forloop.index > 1 %} loading="lazy"{% endif %}></div>
+      <figcaption><span class="fig-label">{{ item.label }}.</span> {{ item.caption }}</figcaption>
+    </figure>
+    {%- elsif item.key %}
+    <div class="wrap">
+      <figure class="big-number">
+        <span class="big-number-key">{{ item.key }}</span>
+        <figcaption>{{ item.caption }}</figcaption>
+      </figure>
+    </div>
+    {%- endif %}
+  </section>
+  {%- endfor %}
+
+  <div class="wrap">
+    <p class="paper-cta">
+      {%- if pdf_file %}<a class="btn btn-primary" href="{{ page.pdf | relative_url }}">Read the paper (PDF)</a>{% endif %}
+      {%- if page.arxiv %}<a class="btn" href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv {{ page.arxiv }}</a>{% else %}<a class="btn" href="https://doi.org/{{ page.doi }}">DOI {{ page.doi }}</a>{% endif %}
+    </p>
+
+    <section aria-labelledby="abstract" class="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <div class="prose">{{ page.abstract | markdownify }}</div>
+    </section>
+
+    <section aria-labelledby="cite">
+      <h2 id="cite">Cite</h2>
+      <div class="code-box">
+        <button class="btn btn-small copy" type="button" data-copy="bibtex-entry">Copy BibTeX</button>
+        <pre id="bibtex-entry"><code>{{ page.bibtex | strip | escape }}</code></pre>
+      </div>
+      {%- if page.versions.size > 0 %}
+      <p class="small versions-line">Versions:
+        {%- for version in page.versions %}
+        {%- if page.arxiv %}{% assign version_url = "https://arxiv.org/abs/" | append: version.id %}{% else %}{% assign version_url = "https://doi.org/" | append: version.id %}{% endif %}
+        <a href="{{ version_url }}">{{ version.version }}</a> ({{ version.date | date: "%b %-d, %Y" }}){% unless forloop.last %},{% endunless %}
+        {%- endfor %}.
+        {%- unless page.arxiv %} Cite all versions with <a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a>.{% endunless %}
+      </p>
+      {%- endif %}
+    </section>
+
+    {%- assign same_theme = site.papers | where: "theme", page.theme %}
+    {%- assign related_count = 0 %}
+    {%- for other in same_theme %}{% if other.url != page.url %}{% assign related_count = related_count | plus: 1 %}{% endif %}{% endfor %}
+    {%- if related_count > 0 %}
+    <section aria-labelledby="related">
+      <h2 id="related">Related</h2>
+      <ul class="paper-list compact">
+        {%- for other in same_theme %}
+        {%- if other.url != page.url %}
+        {% include paper-row.html paper=other %}
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endif %}
+  </div>
+</article>
+<script>
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
+    var label = button.textContent;
+    button.addEventListener("click", function () {
+      var text = document.getElementById(button.dataset.copy).textContent;
+      navigator.clipboard.writeText(text).then(function () {
+        button.textContent = "Copied";
+        setTimeout(function () { button.textContent = label; }, 1500);
+      });
+    });
+  });
+</script>

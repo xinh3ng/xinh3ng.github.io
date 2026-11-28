@@ -1,0 +1,12 @@
+# The monorepo's root .gitignore drops every assets/ folder and every image and PDF; this site
+# needs its own.
+!/assets/
+!/assets/**/*.png
+!/assets/**/*.jpg
+!/assets/**/*.pdf
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+Gemfile.lock
+vendor/

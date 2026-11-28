@@ -1,1 +1,185 @@
-Hello World
+---
+layout: default
+---
+{%- assign papers = site.papers | sort: "date" | reverse %}
+{%- assign newest_paper = papers | first %}
+{%- assign newest_post = site.posts | first %}
+{%- assign next_talk = site.data.talks.talks | first %}
+{%- assign initials = site.author.name | split: " " %}
+{%- assign has_email = false %}{% if site.author.email and site.author.email != "" %}{% assign has_email = true %}{% endif %}
+
+<section class="hero wrap-wide" aria-label="Introduction">
+  <div class="hero-text">
+    <ul class="areas" aria-label="Research areas">
+      {%- for area in site.author.areas %}
+      <li>{{ area }}</li>
+      {%- endfor %}
+    </ul>
+    <h1 class="hero-title">{{ site.author.name }}{% if site.author.credential %}<span class="credential">, {{ site.author.credential }}</span>{% endif %}</h1>
+    <p class="hero-bio">{{ site.author.bio }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ '/papers/' | relative_url }}">Papers</a>
+      {%- if newest_post %}<a class="btn" href="{{ '/blog/' | relative_url }}">Blog</a>{% endif %}
+      <a class="btn" href="{{ '/media/' | relative_url }}">Media</a>
+      {%- if has_email %}<a class="btn" href="mailto:{{ site.author.email }}">Email</a>{% endif %}
+      {%- for profile in site.author.profiles %}{% if profile.label == "LinkedIn" and profile.url != "" %}
+      <a class="btn btn-linkedin" href="{{ profile.url }}" rel="me"><span class="in-mark" aria-hidden="true">in</span>LinkedIn</a>
+      {%- endif %}{% endfor %}
+    </div>
+    <ul class="latest">
+      <li><span class="latest-label">New paper</span><a href="{{ newest_paper.url | relative_url }}">{{ newest_paper.short_title | default: newest_paper.title | split: ":" | first }}</a><span class="latest-when">{{ newest_paper.date | date: "%b %Y" }}</span></li>
+      {%- if newest_post %}
+      <li><span class="latest-label">On the blog</span><a href="{{ newest_post.url | relative_url }}">{{ newest_post.short_title | default: newest_post.title }}</a><span class="latest-when">{{ newest_post.date | date: "%b %-d" }}</span></li>
+      {%- endif %}
+      {%- if next_talk %}
+      <li><span class="latest-label">{{ next_talk.kind }}</span><a href="{{ '/media/' | relative_url }}#talks">{{ next_talk.venue }}{% if next_talk.place %}, {{ next_talk.place | split: "," | first }}{% endif %}</a><span class="latest-when">{{ next_talk.when }}</span></li>
+      {%- endif %}
+    </ul>
+  </div>
+  <aside class="profile-card" aria-label="Profile">
+    {%- if site.author.photo and site.author.photo != "" %}
+    <img class="avatar" src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="136" height="136">
+    {%- else %}
+    <div class="avatar avatar-monogram" aria-hidden="true">{{ initials.first | slice: 0 }}{{ initials.last | slice: 0 }}</div>
+    {%- endif %}
+    <p class="card-label">Now</p>
+    <ul class="now">
+      {%- for item in site.author.now %}
+      <li><span class="now-org">{{ item.org }}</span><span class="now-role">{{ item.role }}</span></li>
+      {%- endfor %}
+    </ul>
+    <p class="card-label">Education</p>
+    <ul class="now">
+      {%- for school in site.data.experience.education %}
+      <li><span class="now-org">{{ school.short | default: school.school }}</span><span class="now-role">{{ school.degrees | map: "degree" | join: "; " }}</span></li>
+      {%- endfor %}
+    </ul>
+    <ul class="profiles">
+      {%- for profile in site.author.profiles %}
+      {%- if profile.url and profile.url != "" %}
+      <li><a class="chip" href="{{ profile.url }}" rel="me">{{ profile.label }}</a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </aside>
+</section>
+
+
+<section class="wrap-wide" aria-label="Highlights">
+  <ul class="strip">
+    {%- for item in site.data.highlights %}
+    <li><span class="strip-key">{{ item.key }}</span><span class="strip-text">{{ item.text }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="wrap-wide band" aria-labelledby="papers-heading">
+  <div class="section-head">
+    <h2 id="papers-heading">Selected papers</h2>
+    <a class="more" href="{{ '/papers/' | relative_url }}">All papers and patents →</a>
+  </div>
+  <ul class="cards featured-grid">
+    {%- for slug in site.featured %}
+    {%- assign paper = site.papers | where: "slug", slug | first %}
+    {%- if paper %}
+    {% include paper-card.html paper=paper %}
+    {%- endif %}
+    {%- endfor %}
+  </ul>
+</section>
+
+{%- if newest_post %}
+<section class="wrap-wide band" aria-labelledby="blog-heading">
+  <div class="section-head">
+    <h2 id="blog-heading">From the blog</h2>
+    <a class="more" href="{{ '/blog/' | relative_url }}">All posts →</a>
+  </div>
+  <ul class="post-list">
+    {%- for post in site.posts limit: 3 %}
+    {% include post-row.html post=post %}
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
+
+<section class="wrap-wide band" aria-labelledby="industry-heading">
+  <div class="section-head">
+    <h2 id="industry-heading">Built in industry</h2>
+    <a class="more" href="{{ '/about/' | relative_url }}">Full experience →</a>
+  </div>
+  <ul class="industry-grid">
+    {%- for item in site.data.industry %}
+    <li class="industry-card">
+      <p class="industry-org">{{ item.org }}</p>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.text }}</p>
+      {%- if item.proof %}
+      <a class="proof" href="{{ item.proof.url }}">{{ item.proof.label }} →</a>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="wrap-wide band" aria-labelledby="media-heading">
+  <div class="section-head">
+    <h2 id="media-heading">Media</h2>
+    <a class="more" href="{{ '/media/' | relative_url }}">Talks, press and speaker kit →</a>
+  </div>
+  <div class="two-col">
+    <div>
+      <h3 class="col-label">Talks</h3>
+      <ul class="line-list">
+        {%- for talk in site.data.talks.talks limit: 3 %}
+        <li>
+          <span class="line-when">{{ talk.when }}</span>
+          <span class="line-main">{{ talk.kind }}, {{ talk.venue }}{% if talk.place %}, {{ talk.place }}{% endif %}</span>
+          <span class="line-sub">{% if talk.paper %}<a href="{{ '/papers/' | append: talk.paper | append: '/' | relative_url }}">{{ talk.title }}</a>{% else %}{{ talk.title }}{% endif %}</span>
+        </li>
+        {%- endfor %}
+        {%- for lecture in site.data.talks.lectures limit: 2 %}
+        <li>
+          <span class="line-when">{{ lecture.when }}</span>
+          <span class="line-main">{{ lecture.title }}</span>
+          <span class="line-sub">{{ lecture.venue }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3 class="col-label">Press</h3>
+      <ul class="line-list">
+        {%- for item in site.data.media limit: 3 %}
+        <li>
+          <span class="line-when">{{ item.when }}</span>
+          <span class="line-main">{% if item.url != "" %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</span>
+          <span class="line-sub">{{ item.outlet }}</span>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="wrap-wide band" aria-labelledby="background-heading">
+  <h2 id="background-heading" class="visually-hidden">Background</h2>
+  <dl class="background">
+    <div><dt>Previously</dt><dd>{{ site.data.experience.previously | join: " · " }}</dd></div>
+    <div><dt>Education</dt><dd>{{ site.data.experience.schools | join: " · " }}</dd></div>
+  </dl>
+</section>
+
+<section class="cta" aria-labelledby="cta-heading">
+  <div class="wrap-wide cta-inner">
+    <div>
+      <h2 id="cta-heading">Talks, collaborations and advisory work</h2>
+      <p>Invite a talk, propose a research collaboration, or ask about advisory work.</p>
+    </div>
+    <div class="actions">
+      {%- if has_email %}<a class="btn btn-light" href="mailto:{{ site.author.email }}">Email {{ site.author.name | split: " " | first }}</a>{% endif %}
+      {%- for profile in site.author.profiles %}{% if profile.label == "LinkedIn" and profile.url != "" %}
+      <a class="btn btn-outline-light" href="{{ profile.url }}">LinkedIn</a>
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+{%- comment -%}
+  Home page only: one Person block listing every profile in sameAs, so search engines treat
+  the profiles as one person. Empty and [XIN: ...] fields are left out.
+{%- endcomment -%}
+{%- assign profile_urls = "" | split: "" %}
+{%- for profile in site.author.profiles %}
+{%- if profile.url and profile.url != "" %}{% assign profile_urls = profile_urls | push: profile.url %}{% endif %}
+{%- endfor %}
+{%- assign first_job = site.author.now | first %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ site.author.name | jsonify }},
+    {%- unless site.author.tagline contains "[XIN:" %}
+    "description": {{ site.author.tagline | jsonify }},
+    {%- endunless %}
+    {%- if first_job %}
+    "jobTitle": {{ first_job.role | jsonify }},
+    "worksFor": {"@type": "Organization", "name": {{ first_job.org | jsonify }}},
+    {%- endif %}
+    "alumniOf": [
+      {%- for school in site.data.experience.education %}
+      {"@type": "CollegeOrUniversity", "name": {{ school.school | jsonify }}}{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ],
+    "knowsAbout": {{ site.author.areas | jsonify }},
+    {%- if site.author.photo and site.author.photo != "" %}
+    "image": {{ site.author.photo | absolute_url | jsonify }},
+    {%- endif %}
+    {%- if site.author.email and site.author.email != "" %}
+    "email": {{ site.author.email | prepend: "mailto:" | jsonify }},
+    {%- endif %}
+    {%- if profile_urls.size > 0 %}
+    "sameAs": {{ profile_urls | jsonify }},
+    {%- endif %}
+    "url": {{ "/" | absolute_url | jsonify }}
+  }
+  </script>

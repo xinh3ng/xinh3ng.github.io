@@ -1,0 +1,40 @@
+# Papers and articles without their own page, grouped. Papers with a page live in _papers/.
+economics:
+  - year: 2026
+    authors: "Heng, X."
+    title: "Aggregate versus Per-Asset Nonlinear Impact in Multi-Asset Trading"
+    venue: SSRN
+    note: Portfolio trading effectiveness under nonlinear market impact.
+    url: "https://ssrn.com/abstract=7525561"
+  - year: 2018
+    authors: "Heng, X."
+    title: "Reinforcement Learning can Give a Nice Dynamic Spin to Marketing"
+    venue: Techopedia
+    note: ""
+    url: ""
+  - year: 2015
+    authors: "Heng, X."
+    title: "Idiosyncratic Z score, Reversion to Fair Value and the Cross-Section of US Stocks Daily Returns"
+    venue: SSRN
+    note: A new form of market anomaly, linked with the theory of demand shocks.
+    url: "https://ssrn.com/abstract=2367765"
+
+optics:
+  - year: 2015
+    authors: "Bian, Z., Liao, J., Guo, K., Heng, X., and Zheng, G."
+    title: "LCD-based Digital Eyeglass for Modulating Spatial-angular Information"
+    venue: "Optics Express 23(9)"
+    note: ""
+    url: "https://doi.org/10.1364/OE.23.011813"
+  - year: 2011
+    authors: "Heng, X. et al."
+    title: "Serial-Line-Scan-Encoding Imaging Cytometer for both Adherent and Suspended Cells"
+    venue: "Analytical Chemistry 83(5)"
+    note: ""
+    url: "https://doi.org/10.1021/ac102408g"
+  - year: 2006
+    authors: "Heng, X. et al."
+    title: "Optofluidic Microscopy: a method for Implementing a High-resolution Optical Microscope on a Chip"
+    venue: "Lab on a Chip 6(10)"
+    note: The world’s first flow-chip optical microscope.
+    url: "https://doi.org/10.1039/b604676b"

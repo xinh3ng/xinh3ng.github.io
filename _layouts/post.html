@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words %}
+{%- assign minutes = words | divided_by: 220 | plus: 1 %}
+{%- assign kind = site.post_kinds | where: "name", page.kind | first %}
+<article class="post">
+  <header class="post-head wrap">
+    <p class="crumb"><a href="{{ '/blog/' | relative_url }}">← Blog</a></p>
+    <p class="meta-chip"><span class="dot" aria-hidden="true"></span>{% if page.kind %}<span class="meta-theme">{{ page.kind }}</span><span aria-hidden="true">·</span>{% endif %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time><span aria-hidden="true">·</span>{{ minutes }} min read</p>
+    <h1>{{ page.title }}</h1>
+    {%- if page.dek %}
+    <p class="lede post-dek">{{ page.dek }}</p>
+    {%- endif %}
+    <p class="byline">{{ site.author.name }}</p>
+  </header>
+  <div class="wrap post-layout">
+    <div class="post-body">
+      {{ content }}
+    </div>
+    <aside class="post-toc" aria-label="On this page">
+      <p class="card-label">On this page</p>
+      <ol id="post-toc-list"></ol>
+    </aside>
+  </div>
+  <script>
+    (function () {
+      var list = document.getElementById("post-toc-list");
+      var headings = document.querySelectorAll(".post-body h2[id]");
+      if (!headings.length) { list.parentNode.style.display = "none"; return; }
+      headings.forEach(function (h) {
+        var item = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = "#" + h.id;
+        link.textContent = h.textContent;
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+    })();
+  </script>
+  <footer class="wrap post-foot">
+    {%- assign others = site.posts | where_exp: "post", "post.url != page.url" %}
+    {%- if others.size > 0 %}
+    <h2>More from the blog</h2>
+    <ul class="post-list">
+      {%- for post in others limit: 3 %}
+      {% include post-row.html post=post %}
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    <p class="small"><a href="{{ '/blog/' | relative_url }}">All posts</a> · <a href="{{ '/feed.xml' | relative_url }}">Subscribe by RSS</a></p>
+  </footer>
+</article>

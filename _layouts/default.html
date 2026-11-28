@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign page_title = page.short_title | default: page.title %}
+  {%- assign description = page.summary | default: page.hook | default: page.description | default: page.dek | default: site.author.tagline | strip_html | normalize_whitespace %}
+  <title>{% if page_title and page.url != "/" %}{{ page_title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preload" href="{{ '/assets/fonts/familjen-grotesk-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% feed_meta %}
+  {%- if page.math %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '\\[', right: '\\]', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+  {%- endif %}
+  {%- if page.collection == "papers" %}
+  {% include paper-head.html %}
+  {%- elsif page.collection == "posts" %}
+  {% include post-head.html %}
+  {%- else %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page_title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ site.site_card | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
+  {%- if page.url == "/" %}
+  {% include person-jsonld.html %}
+  {%- endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap-wide header-inner">
+      <a class="wordmark" href="{{ '/' | relative_url }}"><span class="dot" aria-hidden="true"></span>{{ site.title }}</a>
+      <nav aria-label="Main">
+        {%- for item in site.nav %}
+        {%- if item.url == "/blog/" and site.posts.size == 0 %}{% continue %}{% endif %}
+        <a href="{{ item.url | relative_url }}"{% if page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {%- endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap-wide footer-inner">
+      <div>
+        <p class="footer-name">{{ site.author.name }}</p>
+        <p>{{ site.author.tagline }}</p>
+      </div>
+      <ul class="footer-links">
+        {%- if site.author.email and site.author.email != "" %}
+        <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+        {%- endif %}
+        {%- for profile in site.author.profiles %}
+        {%- if profile.url and profile.url != "" %}
+        <li><a href="{{ profile.url }}" rel="me">{{ profile.label }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="wrap-wide footer-base">
+      <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+      <span>Updated <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{{ site.time | date: "%B %-d, %Y" }}</time></span>
+    </div>
+  </footer>
+  <script>
+    // Links that leave the site, and PDFs, open in a new tab so the site stays open behind them.
+    document.querySelectorAll("a[href]").forEach(function (link) {
+      var url = new URL(link.getAttribute("href"), window.location.href);
+      var leavesSite = (url.protocol === "http:" || url.protocol === "https:") && url.host !== window.location.host;
+      if (leavesSite || /\.pdf$/i.test(url.pathname)) {
+        link.target = "_blank";
+        link.rel = ((link.rel || "") + " noopener noreferrer").trim();
+      }
+    });
+  </script>
+</body>
+</html>

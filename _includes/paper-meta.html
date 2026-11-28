@@ -1,0 +1,2 @@
+{%- assign theme = site.data.themes | where: "id", include.paper.theme | first -%}
+<p class="meta-chip"><span class="dot" aria-hidden="true"></span>{% if theme and include.theme != false %}<span class="meta-theme">{{ theme.title }}</span><span aria-hidden="true">·</span>{% endif %}Preprint · {{ include.paper.venue }} · <time datetime="{{ include.paper.date | date: '%Y-%m-%d' }}">{{ include.paper.date | date: "%B %Y" }}</time></p>

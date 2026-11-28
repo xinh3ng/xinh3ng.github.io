@@ -1,0 +1,109 @@
+# Site settings. Text marked [XIN: ...] waits for Xin's words; with show_placeholders on, the
+# page shows it highlighted, and with it off the page leaves it out. Leave a field empty ("")
+# to hide it.
+title: Xin Heng
+description: "Chief Research Scientist at Tote AI. Agent research, AI for science, AI for commerce and economics."
+# The repository GitHub Pages builds from; local builds need it for the RSS feed.
+repository: xinh3ng/xinh3ng.github.io
+url: "https://xinh3ng.github.io"
+baseurl: ""
+lang: en
+show_placeholders: false
+
+author:
+  name: Xin Heng
+  # The citation form, "Family, Given", used in every citation_author tag.
+  citation_name: "Heng, Xin"
+  credential: "Ph.D."
+  # The four research areas, shown above the name on the home page.
+  areas: [Agent research, AI for science, AI for commerce, Economics]
+  # The description search engines and link previews show, and the line in the footer.
+  tagline: "Chief Research Scientist at Tote AI. Agent research, AI for science, AI for commerce and economics."
+  # The intro on the home page, the About page and the speaker kit.
+  bio: >-
+    Xin Heng is Chief Research Scientist at Tote AI. His research spans fundamental agent research,
+    AI for science, AI for commerce and economics. He previously led data and AI organizations at
+    Caffeine, Punchh (PAR), StubHub, and Uber. Xin holds a Ph.D. in Electrical Engineering from
+    Caltech, an M.S. in Financial Engineering from UC Berkeley Haas, and a B.S. in Physics from
+    Nanjing University.
+  email: "xinheng@gmail.com"
+  photo: "/assets/img/headshot.jpg" # square; the background is the site's green tint
+  orcid: "0009-0009-3421-6946"
+  # The roles shown in the profile card on the home page.
+  now:
+    - role: Chief Research Scientist, VP of AI & Data
+      org: Tote AI
+    - role: Adjunct Professor, Barowsky School of Business
+      org: Dominican University of California
+    - role: Invited speaker
+      org: AIM 2027, Orlando
+  # Shown on the home page and listed in the Person sameAs block, in this order.
+  profiles:
+    - label: LinkedIn
+      url: "https://www.linkedin.com/in/xin-heng-8781302/"
+    - label: Google Scholar
+      url: ""
+    - label: ORCID
+      url: "https://orcid.org/0009-0009-3421-6946"
+    - label: X
+      url: ""
+    - label: Bluesky
+      url: ""
+
+# The Blog link appears once there is a first post.
+nav:
+  - title: Papers
+    url: /papers/
+  - title: Blog
+    url: /blog/
+  - title: Media
+    url: /media/
+  - title: About
+    url: /about/
+
+# The papers shown large on the home page, by file name.
+featured: [silentevo, global-coherence, lazyagent, stobasket]
+
+# Blog posts are tagged with one kind.
+post_kinds:
+  - name: Notes
+    line: Following a paper and running the numbers.
+  - name: Takes
+    line: Opinions on where AI research is going.
+
+# The image link previews use for pages that have no card of their own.
+site_card: /assets/img/site-card.png
+
+collections:
+  papers:
+    output: true
+    permalink: /papers/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: papers
+    values:
+      layout: paper
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  path: feed.xml
+
+markdown: kramdown
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - tools
+  - vendor

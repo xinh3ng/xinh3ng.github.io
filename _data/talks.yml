@@ -1,0 +1,30 @@
+# Talks, newest first. "when" is shown as written. "paper" links a talk to a paper page by its
+# file name; "slides" and "video" are links, shown only when set.
+talks:
+  - when: "2027"
+    kind: Invited talk
+    title: "LazyAgent: Demand-Driven Execution and Physical Operations for Agentic Programs"
+    venue: AIM 2027
+    place: Orlando, FL
+    paper: lazyagent
+    slides: ""
+    video: ""
+    abstract: >-
+      Modern agent systems either invent the next action from a scratchpad (ReAct-style) or write a
+      plan and execute every ready step (eager plan-then-run). When a step is an LLM call, a test
+      suite, or a container build, “ready implies run” silently spends budget on work the current
+      request never needed. LazyAgent separates readiness from materialization: a ready step may run
+      only if it lies in a live demanded set—the backward closure of what the request asks for.
+      Early stopping asks a predicate—“are we done yet?”—and can only halt future work. Demand asks
+      a set—“is this ready step on any path to the ask?”—and can refuse work that is already ready.
+      On the same standing graph this saves about 42% of measured CPU on production scientific
+      workflows and about 52% of container time on a live multi-repository release gate.
+
+# Recurring guest lectures.
+lectures:
+  - when: "2016–2020"
+    title: Guest speaker
+    venue: Master of Financial Engineering program, Haas School of Business, UC Berkeley
+  - when: "2012–2020"
+    title: Guest lecturer
+    venue: MBA program, St. Mary’s College of California

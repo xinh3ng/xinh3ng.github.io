@@ -1,0 +1,92 @@
+---
+layout: default
+title: Papers
+permalink: /papers/
+description: "Preprints, papers and patents by Xin Heng: agent research, AI for commerce, economics and earlier work in optics."
+---
+{%- assign pubs = site.data.publications %}
+<div class="wrap page-intro">
+  <h1>Papers</h1>
+  <p class="lede">Preprints, papers and patents.</p>
+  <nav class="toc" aria-label="On this page">
+    {%- for theme in site.data.themes %}
+    <a href="#{{ theme.id }}">{{ theme.title }}</a>
+    {%- endfor %}
+    <a href="#optics">Earlier work</a>
+    <a href="#patents">Patents</a>
+  </nav>
+</div>
+
+{%- for theme in site.data.themes %}
+{%- assign theme_papers = site.papers | where: "theme", theme.id | sort: "date" | reverse %}
+{%- assign extra = pubs[theme.id] %}
+{%- if theme_papers.size > 0 or extra %}
+<section class="wrap theme-section" id="{{ theme.id }}" aria-labelledby="{{ theme.id }}-heading">
+  <h2 id="{{ theme.id }}-heading">{{ theme.title }}</h2>
+  <p class="theme-line">{{ theme.line }}</p>
+  <ul class="paper-list">
+    {%- for paper in theme_papers %}
+    {% include paper-row.html paper=paper %}
+    {%- endfor %}
+  </ul>
+  {%- if extra %}
+  <ul class="pub-list">
+    {%- for pub in extra %}
+    <li>
+      <span class="pub-year">{{ pub.year }}</span>
+      <div>
+        <p class="pub-title">{% if pub.url != "" %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</p>
+        <p class="pub-meta">{{ pub.authors }} <em>{{ pub.venue }}</em>.{% if pub.note != "" %} {{ pub.note }}{% endif %}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>
+{%- endif %}
+{%- endfor %}
+
+<section class="wrap theme-section" id="optics" aria-labelledby="optics-heading">
+  <h2 id="optics-heading">Earlier work</h2>
+  <p class="theme-line">Optical microscopy and cytometry, from the Caltech Ph.D. years on.</p>
+  <ul class="pub-list">
+    {%- for pub in pubs.optics %}
+    <li>
+      <span class="pub-year">{{ pub.year }}</span>
+      <div>
+        <p class="pub-title">{% if pub.url != "" %}<a href="{{ pub.url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</p>
+        <p class="pub-meta">{{ pub.authors }} <em>{{ pub.venue }}</em>.{% if pub.note != "" %} {{ pub.note }}{% endif %}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<section class="wrap theme-section" id="patents" aria-labelledby="patents-heading">
+  <h2 id="patents-heading">Patents</h2>
+  <p class="theme-line">{{ site.data.patents.granted.size }} granted and {{ site.data.patents.applications.size }} filed.</p>
+  <h3 class="col-label">Granted</h3>
+  <ul class="pub-list patents">
+    {%- for patent in site.data.patents.granted %}
+    <li>
+      <span class="pub-year">{{ patent.year }}</span>
+      <div>
+        <p class="pub-title">{{ patent.title }}</p>
+        <p class="pub-meta"><a class="mono" href="https://patents.google.com/patent/{{ patent.number }}/en">{{ patent.number }}</a></p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+  <h3 class="col-label">Applications</h3>
+  <ul class="pub-list patents">
+    {%- for patent in site.data.patents.applications %}
+    <li>
+      <span class="pub-year">{{ patent.year }}</span>
+      <div>
+        <p class="pub-title">{{ patent.title }}</p>
+        <p class="pub-meta">{% if patent.link %}<a class="mono" href="https://patents.google.com/patent/{{ patent.number }}/en">{{ patent.number }}</a>{% else %}<span class="mono">{{ patent.number }}</span>{% endif %}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+</section>

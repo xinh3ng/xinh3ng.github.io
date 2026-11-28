@@ -1,0 +1,17 @@
+# Research themes, in the order the site shows them. Each paper names its theme by id. The line
+# under each theme is a sentence from one of its papers' abstracts.
+- id: coherence
+  title: Multi-agent coherence
+  line: "No participant sees the whole state, so every step can look right while the combined result is wrong."
+- id: self-improving
+  title: Self-improving agents
+  line: "Self-improving agents learn from failures they observe, so they cannot learn from these omissions."
+- id: runtimes
+  title: Agent runtimes
+  line: "Agent runtimes that plan before acting run every step as soon as it is ready."
+- id: explanations
+  title: Trustworthy explanations
+  line: "PERTURB separates what the evidence identifies from what it cannot, so a responsible-AI review can tell which explanations to rely on."
+- id: economics
+  title: Retail and market economics
+  line: "Retail recommenders rank relevance, but retailers earn contribution margin."

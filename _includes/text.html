@@ -1,0 +1,12 @@
+{%- comment -%}
+  Prints a text field. A field still holding "[XIN: ...]" is shown highlighted while
+  site.show_placeholders is true, and left out when it is false. Pass markdown=true to render a
+  paragraph field as Markdown.
+{%- endcomment -%}
+{%- if include.text contains "[XIN:" -%}
+{%- if site.show_placeholders -%}<mark class="placeholder">{{ include.text }}</mark>{%- endif -%}
+{%- elsif include.markdown -%}
+{{ include.text | markdownify }}
+{%- else -%}
+{{ include.text }}
+{%- endif -%}

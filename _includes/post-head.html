@@ -1,0 +1,34 @@
+{%- comment -%} Head tags for a blog post: link preview and a BlogPosting block. {%- endcomment -%}
+{%- assign card_file = site.static_files | where: "path", page.card | first %}
+{%- if card_file %}{% assign card_url = page.card | absolute_url %}{% else %}{% assign card_url = site.site_card | absolute_url %}{% endif %}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.short_title | default: page.title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ card_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.short_title | default: page.title | jsonify }},
+    "name": {{ page.title | jsonify }},
+    "description": {{ description | jsonify }},
+    "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+    "author": {
+      "@type": "Person",
+      "name": {{ site.author.name | jsonify }},
+      "url": {{ "/" | absolute_url | jsonify }}
+      {%- if site.author.orcid and site.author.orcid != "" %},
+      "sameAs": ["https://orcid.org/{{ site.author.orcid }}"]
+      {%- endif %}
+    },
+    "image": {{ card_url | jsonify }},
+    "url": {{ page.url | absolute_url | jsonify }},
+    "mainEntityOfPage": {{ page.url | absolute_url | jsonify }}
+  }
+  </script>

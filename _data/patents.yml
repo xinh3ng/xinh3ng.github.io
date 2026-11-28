@@ -1,0 +1,67 @@
+# Patents from Xin's resume; granted numbers checked on Google Patents (28 Nov 2026).
+granted:
+  - number: US9091654B2
+    year: 2014
+    title: Serial-line-scan-encoded multi-color fluorescence microscopy and imaging flow cytometry
+  - number: US9850517B2
+    year: 2013
+    title: Compact automated cell counter
+  - number: US8761486B2
+    year: 2012
+    title: Line scan cytometry systems and methods
+  - number: US9041938B2
+    year: 2012
+    title: Surface wave assisted structures and systems
+  - number: EP2606333B1
+    year: 2011
+    title: Cytometry system with solid numerical-aperture-increasing lens
+  - number: CA2817887C
+    year: 2011
+    title: Viability cell counting by differential light absorption
+  - number: US9068916B2
+    year: 2011
+    title: Microassembled imaging flow cytometer
+  - number: US8451450B2
+    year: 2010
+    title: Near real time optical phase conjugation
+  - number: US8189204B2
+    year: 2010
+    title: Surface wave enabled darkfield aperture
+  - number: US8314933B2
+    year: 2009
+    title: Optofluidic microscope device with photosensor array
+  - number: US7768654B2
+    year: 2007
+    title: On-chip phase microscope/beam profiler based on differential interference contrast and/or surface plasmon assisted interference
+
+applications:
+  - number: "US 64/177,759"
+    year: 2026
+    title: Joint Selection of Typed Basket Replacement and Addition Recommendations for Expected Contribution Margin
+  - number: "US 64/157,518"
+    year: 2026
+    title: Demand-Driven Materialization of Agent-Authored Programs
+  - number: "US application"
+    year: 2026
+    title: (Diffusion) Sampling Augmented Sparse Data Enrichment for Retail Inventory, Assortment, and Promotion Systems
+  - number: "US application"
+    year: 2026
+    title: Systems and Methods for Sampling-Augmented, Robust Fuel Revenue Optimization
+  - number: CA3126483A1
+    year: 2020
+    title: Encoding textual data for personalized inventory management
+    link: true
+  - number: "US 62/792,174"
+    year: 2019
+    title: System and method for automated crowdsourced inventory catalog management for personalized retailing
+  - number: "US 62/818,628"
+    year: 2019
+    title: The usage of predictive RFM for customer segmentation
+  - number: WO2012092545A1
+    year: 2011
+    title: Hybrid single molecule imaging sorter
+    link: true
+  - number: US20060061769A1
+    year: 2005
+    title: Homodyne based optical coherence microscope
+    link: true

@@ -1,0 +1,21 @@
+# Press coverage and product recognition, newest first: headline, outlet, date, link.
+- when: "October 1, 2026"
+  outlet: Retail Tech Innovation Hub
+  title: "Huck’s Market, Loop Neighborhood Markets, Spinx onboard as Tote AI launch HQ Genie AI store solution"
+  note: Tote launches HQ Genie AI.
+  url: "https://retailtechinnovationhub.com/home/2026/10/1/hucks-market-loop-neighborhood-markets-spinx-onboard-as-tote-ai-launches-hq-genie-ai-store-solution"
+- when: "December 3, 2020"
+  outlet: Punchh on LinkedIn
+  title: "Merlin, the only AI product selected by the FSR Buyer’s Guide"
+  note: Punchh’s Merlin AI product line.
+  url: "https://www.linkedin.com/posts/punchh_thanks-fsr-for-recognition-inclusion-in-activity-6740399722940522497-JNOC"
+- when: "August 27, 2019"
+  outlet: Punchh blog
+  title: "AI Tech Award for Deep Sentiment Analysis"
+  note: Sensus wins the AI DevWorld Award in Behavioral AI.
+  url: "https://punchh.com/blog/2019/08/27/punchh-wins-ai-techaward-for-punchh-sentiment-analysis/"
+- when: "2018"
+  outlet: Techopedia
+  title: "Reinforcement Learning can Give a Nice Dynamic Spin to Marketing"
+  note: Article by Xin Heng.
+  url: ""

@@ -1,0 +1,19 @@
+# Selected work in industry, from Xin's resume. "proof" links a press item where one exists.
+- org: Tote AI
+  title: AI-native POS and Retail Store OS
+  text: "The world’s first AI-native point of sale and retail store operating system, with multi-agents for head office, IT teams, store managers and shoppers."
+  proof:
+    label: HQ Genie AI launch, October 2026
+    url: "https://retailtechinnovationhub.com/home/2026/10/1/hucks-market-loop-neighborhood-markets-spinx-onboard-as-tote-ai-launches-hq-genie-ai-store-solution"
+- org: Caffeine
+  title: Session-personalized video ads
+  text: "Gen-AI embedded video ads that became 60% of Caffeine’s revenue, on a rebuilt data platform handling billions of events a day."
+- org: Punchh
+  title: Merlin and Sensus
+  text: "Merlin, a multi-million-dollar AI product line for retail and marketing, and Sensus, a review-sentiment classifier that won an AI DevWorld Award."
+  proof:
+    label: AI Tech Award, August 2019
+    url: "https://punchh.com/blog/2019/08/27/punchh-wins-ai-techaward-for-punchh-sentiment-analysis/"
+- org: Uber
+  title: Real-time incentive engines
+  text: "Uber’s first real-time intelligent spend, driver and rider incentive engines for Uber China, cutting incentive spend by 40%."

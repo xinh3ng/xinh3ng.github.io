@@ -1,0 +1,62 @@
+---
+layout: default
+title: About
+permalink: /about/
+description: "About Xin Heng: physics, economics and AI, universities in the US and China, and a lot of tennis."
+---
+{%- assign has_photo = false %}{% if site.author.photo and site.author.photo != "" %}{% assign has_photo = true %}{% endif %}
+<div class="wrap page-intro about-intro{% if has_photo %} has-photo{% endif %}">
+  <div>
+    <h1>About</h1>
+    <p class="lede">Physics, economics and AI: in that order, and then all at once.</p>
+  </div>
+  {%- if has_photo %}
+  <img class="about-photo" src="{{ site.author.photo | relative_url }}" alt="Portrait of {{ site.author.name }}" width="200" height="200">
+  {%- endif %}
+</div>
+
+<div class="wrap about-body">
+  <section aria-labelledby="fields">
+    <h2 id="fields">Many fields, on purpose</h2>
+    <p>Xin started out in physics, learned markets on quant trading desks, and has spent more than a decade building AI. He never picked just one. That is why his research runs from black holes to shopping baskets to teams of AI agents, and he takes pride in that range.</p>
+  </section>
+
+  <section aria-labelledby="universities">
+    <h2 id="universities">Universities on both sides of the Pacific</h2>
+    <p>He keeps close research collaborations with universities in the United States and in China, and has spent years in classrooms, first as a guest lecturer and now as an adjunct professor.</p>
+  </section>
+
+  <section aria-labelledby="tennis">
+    <h2 id="tennis">On the court</h2>
+    <p>Xin is a big tennis fan who travels to tournaments all over the place. He is also a USTA 4.5 player and plays actively around the Bay Area.</p>
+  </section>
+
+  <section aria-labelledby="nanjing">
+    <h2 id="nanjing">Nanjing</h2>
+    <p>He was born in Nanjing, China, and goes back to visit family a couple of times a year.</p>
+  </section>
+
+  <section aria-labelledby="unexpected">
+    <h2 id="unexpected">A few things you might not guess</h2>
+    <ul class="fun-facts">
+      <li>As a graduate student he built the world’s first flow-chip optical microscope.</li>
+      <li>He won a gold medal at the first annual competition of the International Association for Quantitative Finance.</li>
+      <li>His patents run from cell counters and microscopes to retail baskets and fuel revenue.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="hello">
+    <h2 id="hello">Say hello</h2>
+    <p>The full career history is on LinkedIn. For talks, collaborations or advisory work, email is best.</p>
+    <ul class="profiles">
+      {%- if site.author.email and site.author.email != "" %}
+      <li><a class="chip" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
+      {%- endif %}
+      {%- for profile in site.author.profiles %}
+      {%- if profile.url and profile.url != "" %}
+      <li><a class="chip" href="{{ profile.url }}" rel="me">{{ profile.label }}</a></li>
+      {%- endif %}
+      {%- endfor %}
+    </ul>
+  </section>
+</div>

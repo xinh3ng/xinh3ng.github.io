@@ -1,0 +1,16 @@
+{%- comment -%} A paper as a card with its key figure: the home page's selected research. {%- endcomment -%}
+{%- assign p = include.paper %}
+{%- assign thumb_path = p.thumb | default: p.figure %}
+{%- assign thumb = site.static_files | where: "path", thumb_path | first %}
+{%- assign theme = site.data.themes | where: "id", p.theme | first %}
+<li class="card paper-card">
+  {%- if thumb %}
+  <div class="card-figure"><img src="{{ thumb_path | relative_url }}" alt="" loading="lazy"></div>
+  {%- endif %}
+  <div class="card-body">
+    {%- if theme %}<p class="card-theme">{{ theme.title }}</p>{% endif %}
+    <h3><a href="{{ p.url | relative_url }}">{{ p.short_title | default: p.title }}</a></h3>
+    <p class="summary">{{ p.hook }}</p>
+    <div class="card-meta">{% include paper-meta.html paper=p theme=false %}</div>
+  </div>
+</li>

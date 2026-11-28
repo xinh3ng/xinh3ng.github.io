@@ -1,0 +1,23 @@
+# Education (the home page profile card and the Person JSON-LD) and the "Previously" and
+# "Education" lines on the home page.
+education:
+  - school: California Institute of Technology
+    short: Caltech
+    degrees:
+      - degree: Ph.D., Electrical Engineering
+        when: Dec 2007
+      - degree: M.S., Applied Physics
+        when: Jun 2003
+  - school: University of California, Berkeley, Haas School of Business
+    short: UC Berkeley Haas
+    degrees:
+      - degree: Master of Financial Engineering
+        when: Apr 2012
+  - school: Nanjing University
+    short: Nanjing University
+    degrees:
+      - degree: B.S., Physics
+        when: Jun 2002
+
+previously: [Caffeine, Punchh (PAR), StubHub (eBay), Uber, Mellon Capital, Bio-Rad]
+schools: [Caltech, UC Berkeley Haas, Nanjing University]
