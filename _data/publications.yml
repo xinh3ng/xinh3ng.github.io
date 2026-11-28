@@ -1,18 +1,5 @@
 # Papers and articles without their own page, grouped. Papers with a page live in _papers/.
-economics:
-  - year: 2026
-    authors: "Heng, X. and Zhang, X. T."
-    title: "When Does Diversification Help? Aggregate versus Per-Asset Nonlinear Impact in Multi-Asset Trading"
-    venue: SSRN
-    note: Portfolio trading effectiveness under nonlinear market impact.
-    url: "https://ssrn.com/abstract=7525561"
-  - year: 2015
-    authors: "Heng, X."
-    title: "Idiosyncratic Z score, Reversion to Fair Value and the Cross-Section of US Stocks Daily Returns"
-    venue: SSRN
-    note: A new form of market anomaly, linked with the theory of demand shocks.
-    url: "https://ssrn.com/abstract=2367765"
-
+# A group named after a theme id is listed under that theme on the Papers page.
 optics:
   - year: 2015
     authors: "Bian, Z., Liao, J., Guo, K., Heng, X., and Zheng, G."

@@ -13,7 +13,7 @@
     <p class="summary">{{ p.hook }}</p>
     <p class="links">
       {%- if pdf_file %}<a href="{{ p.pdf | relative_url }}">PDF</a><span aria-hidden="true"> · </span>{% endif %}
-      {%- if p.arxiv %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv</a>{% else %}<a href="https://doi.org/{{ p.doi }}">DOI</a>{% endif %}
+      {%- if p.arxiv %}<a href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv</a>{% elsif p.ssrn %}<a href="https://ssrn.com/abstract={{ p.ssrn }}">SSRN</a>{% else %}<a href="https://doi.org/{{ p.doi }}">DOI</a>{% endif %}
       <span aria-hidden="true"> · </span><a href="{{ p.url | relative_url }}#cite">Cite</a>
     </p>
   </div>

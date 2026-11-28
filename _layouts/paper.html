@@ -19,6 +19,8 @@ layout: default
       {%- endif %}
       {%- if page.arxiv %}
       <a class="btn" href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv</a>
+      {%- elsif page.ssrn %}
+      <a class="btn" href="https://ssrn.com/abstract={{ page.ssrn }}">SSRN</a>
       {%- else %}
       <a class="btn" href="https://doi.org/{{ page.doi }}">DOI</a>
       {%- endif %}
@@ -56,7 +58,7 @@ layout: default
   <div class="wrap">
     <p class="paper-cta">
       {%- if pdf_file %}<a class="btn btn-primary" href="{{ page.pdf | relative_url }}">Read the paper (PDF)</a>{% endif %}
-      {%- if page.arxiv %}<a class="btn" href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv {{ page.arxiv }}</a>{% else %}<a class="btn" href="https://doi.org/{{ page.doi }}">DOI {{ page.doi }}</a>{% endif %}
+      {%- if page.arxiv %}<a class="btn" href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv {{ page.arxiv }}</a>{% elsif page.ssrn %}<a class="btn" href="https://ssrn.com/abstract={{ page.ssrn }}">SSRN {{ page.ssrn }}</a>{% else %}<a class="btn" href="https://doi.org/{{ page.doi }}">DOI {{ page.doi }}</a>{% endif %}
     </p>
 
     <section aria-labelledby="abstract" class="abstract">
@@ -74,7 +76,7 @@ layout: default
       <p class="small versions-line">Versions:
         {%- for version in page.versions %}
         {%- if page.arxiv %}{% assign version_url = "https://arxiv.org/abs/" | append: version.id %}{% else %}{% assign version_url = "https://doi.org/" | append: version.id %}{% endif %}
-        <a href="{{ version_url }}">{{ version.version }}</a> ({{ version.date | date: "%b %-d, %Y" }}){% unless forloop.last %},{% endunless %}
+        {% if version.id %}<a href="{{ version_url }}">{{ version.version }}</a>{% else %}{{ version.version }}{% endif %} ({{ version.date | date: "%b %-d, %Y" }}){% unless forloop.last %},{% endunless %}
         {%- endfor %}.
         {%- unless page.arxiv %} Cite all versions with <a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a>.{% endunless %}
       </p>
