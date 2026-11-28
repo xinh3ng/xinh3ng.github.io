@@ -8,6 +8,10 @@ description: "Preprints, papers and patents by Xin Heng: agent research, AI for 
 <div class="wrap page-intro">
   <h1>Papers</h1>
   <p class="lede">Preprints, papers and patents.</p>
+  {%- assign scholar = site.author.profiles | where: "label", "Google Scholar" | first %}
+  {%- if scholar and scholar.url != "" %}
+  <p class="small">Also on <a href="{{ scholar.url }}">Google Scholar</a>{% if site.author.orcid and site.author.orcid != "" %} and <a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>{% endif %}.</p>
+  {%- endif %}
   <nav class="toc" aria-label="On this page">
     {%- for theme in site.data.themes %}
     <a href="#{{ theme.id }}">{{ theme.title }}</a>

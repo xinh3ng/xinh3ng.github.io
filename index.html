@@ -25,6 +25,9 @@ layout: default
       {%- for profile in site.author.profiles %}{% if profile.label == "LinkedIn" and profile.url != "" %}
       <a class="btn btn-linkedin" href="{{ profile.url }}" rel="me"><span class="in-mark" aria-hidden="true">in</span>LinkedIn</a>
       {%- endif %}{% endfor %}
+      {%- for profile in site.author.profiles %}{% if profile.label == "Google Scholar" and profile.url != "" %}
+      <a class="btn" href="{{ profile.url }}" rel="me">Google Scholar</a>
+      {%- endif %}{% endfor %}
     </div>
     <ul class="latest">
       <li><span class="latest-label">New paper</span><a href="{{ newest_paper.url | relative_url }}">{{ newest_paper.short_title | default: newest_paper.title | split: ":" | first }}</a><span class="latest-when">{{ newest_paper.date | date: "%b %Y" }}</span></li>
