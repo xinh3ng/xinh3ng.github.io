@@ -3,7 +3,7 @@ title: "Knowing Is Not Deciding: Symmetry Breaking and Ownership in Multi-Agent 
 authors: ["Heng, Xin"]
 date: 2026-11-02 # first public date
 venue: Zenodo
-theme: coherence
+theme: agents
 doi: "10.5281/zenodo.23893802" # all versions
 pdf: /assets/pdf/knowing-is-not-deciding.pdf # the posted v1 file, byte for byte
 figure: /assets/img/knowing-is-not-deciding-figure-1.png

@@ -3,7 +3,7 @@ title: "LazyAgent: Demand-Driven Materialization and Physical Optimization of Ag
 authors: ["Heng, Xin"]
 date: 2026-09-19 # first public date (arXiv v1)
 venue: arXiv
-theme: runtimes
+theme: agents
 arxiv: "2609.23058"
 doi: "10.48550/arXiv.2609.23058"
 pdf: /assets/pdf/lazyagent.pdf # the posted v2 file, byte for byte

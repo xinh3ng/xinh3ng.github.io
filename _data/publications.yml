@@ -6,12 +6,6 @@ economics:
     venue: SSRN
     note: Portfolio trading effectiveness under nonlinear market impact.
     url: "https://ssrn.com/abstract=7525561"
-  - year: 2018
-    authors: "Heng, X."
-    title: "Reinforcement Learning can Give a Nice Dynamic Spin to Marketing"
-    venue: Techopedia
-    note: ""
-    url: ""
   - year: 2015
     authors: "Heng, X."
     title: "Idiosyncratic Z score, Reversion to Fair Value and the Cross-Section of US Stocks Daily Returns"

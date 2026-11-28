@@ -3,7 +3,7 @@ title: "PERTURB: When Can We Trust a Feature Explanation?"
 authors: ["Heng, Xin"]
 date: 2026-11-12 # first public date
 venue: Zenodo
-theme: explanations
+theme: trustworthy
 doi: "10.5281/zenodo.24157158" # all versions
 pdf: /assets/pdf/perturb.pdf # the posted v1 file, byte for byte
 figure: /assets/img/perturb-figure-1.png

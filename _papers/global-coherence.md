@@ -5,7 +5,7 @@ short_title: "Global Coherence: When Every Agent Is Right and the Team Is Still 
 authors: ["Heng, Xin"]
 date: 2026-10-01 # first public date (arXiv v1)
 venue: arXiv
-theme: coherence
+theme: agents
 arxiv: "2610.02036"
 doi: "10.48550/arXiv.2610.02036"
 pdf: /assets/pdf/global-coherence.pdf # the posted v3 file, byte for byte
