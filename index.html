@@ -54,6 +54,7 @@ layout: default
     <p class="card-label">Education</p>
     <ul class="now">
       {%- for school in site.data.experience.education %}
+      {%- if school.card == false %}{% continue %}{% endif %}
       <li><span class="now-org">{{ school.short | default: school.school }}</span><span class="now-role">{{ school.degrees | map: "degree" | join: "; " }}</span></li>
       {%- endfor %}
     </ul>

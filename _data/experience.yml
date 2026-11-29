@@ -1,5 +1,6 @@
 # Education (the home page profile card and the Person JSON-LD) and the "Previously" and
-# "Education" lines on the home page.
+# "Education" lines on the home page. "card: false" keeps a school off the profile card only
+# (the bio already names it).
 education:
   - school: California Institute of Technology
     short: Caltech
@@ -15,6 +16,7 @@ education:
         when: Apr 2012
   - school: Nanjing University
     short: Nanjing University
+    card: false
     degrees:
       - degree: B.S., Physics
         when: Jun 2002
