@@ -2,14 +2,13 @@
 layout: default
 title: Media
 permalink: /media/
-description: "Talks, guest lectures, press coverage and a speaker kit for Xin Heng."
+description: "Talks, press coverage and a speaker kit for Xin Heng."
 ---
 <div class="wrap page-intro">
   <h1>Media</h1>
-  <p class="lede">Talks, guest lectures, press coverage and a speaker kit.</p>
+  <p class="lede">Talks, press coverage and a speaker kit.</p>
   <nav class="toc" aria-label="On this page">
     <a href="#talks">Talks</a>
-    <a href="#lectures">Guest lectures</a>
     <a href="#press">Press</a>
     <a href="#speaker-kit">Speaker kit</a>
   </nav>
@@ -24,32 +23,22 @@ description: "Talks, guest lectures, press coverage and a speaker kit for Xin He
       <div class="talk-body">
         <p class="talk-kind">{{ talk.kind }} · {{ talk.venue }}{% if talk.place %} · {{ talk.place }}{% endif %}</p>
         <h3>{{ talk.title }}</h3>
+        {%- assign has_slides = false %}{% if talk.slides and talk.slides != "" %}{% assign has_slides = true %}{% endif %}
+        {%- assign has_video = false %}{% if talk.video and talk.video != "" %}{% assign has_video = true %}{% endif %}
+        {%- if talk.paper or has_slides or has_video %}
         <p class="links">
-          {%- if talk.paper %}<a href="{{ '/papers/' | append: talk.paper | append: '/' | relative_url }}">Paper</a>{% endif %}
-          {%- if talk.slides and talk.slides != "" %}<span aria-hidden="true"> · </span><a href="{{ talk.slides }}">Slides</a>{% endif %}
-          {%- if talk.video and talk.video != "" %}<span aria-hidden="true"> · </span><a href="{{ talk.video }}">Video</a>{% endif %}
+          {%- assign sep = false %}
+          {%- if talk.paper %}<a href="{{ '/papers/' | append: talk.paper | append: '/' | relative_url }}">Paper</a>{% assign sep = true %}{% endif %}
+          {%- if has_slides %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.slides }}">Slides</a>{% assign sep = true %}{% endif %}
+          {%- if has_video %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.video }}">Video</a>{% endif %}
         </p>
+        {%- endif %}
         {%- if talk.abstract %}
         <details>
           <summary>Talk abstract</summary>
           <p>{{ talk.abstract }}</p>
         </details>
         {%- endif %}
-      </div>
-    </li>
-    {%- endfor %}
-  </ul>
-</section>
-
-<section class="wrap theme-section" id="lectures" aria-labelledby="lectures-heading">
-  <h2 id="lectures-heading">Guest lectures</h2>
-  <ul class="pub-list">
-    {%- for lecture in site.data.talks.lectures %}
-    <li>
-      <span class="pub-year">{{ lecture.when }}</span>
-      <div>
-        <p class="pub-title">{{ lecture.title }}</p>
-        <p class="pub-meta">{{ lecture.venue }}</p>
       </div>
     </li>
     {%- endfor %}

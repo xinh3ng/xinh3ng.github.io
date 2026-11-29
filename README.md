@@ -14,7 +14,7 @@ Plain Jekyll with no theme, built by GitHub Pages itself.
 | `_data/themes.yml` | Research themes; each paper names one |
 | `_data/highlights.yml` | The number strip on the home page |
 | `_data/industry.yml` | "Built in industry" cards on the home page |
-| `_data/talks.yml` | Talks and guest lectures (the Media page) |
+| `_data/talks.yml` | Talks (the Media page) |
 | `_data/media.yml` | Press coverage (the Media page) |
 | `_data/publications.yml` | Papers and articles without their own page |
 | `_data/patents.yml` | Granted patents and applications |

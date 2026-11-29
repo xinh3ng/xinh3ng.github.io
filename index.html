@@ -140,13 +140,6 @@ layout: default
           <span class="line-sub">{% if talk.paper %}<a href="{{ '/papers/' | append: talk.paper | append: '/' | relative_url }}">{{ talk.title }}</a>{% else %}{{ talk.title }}{% endif %}</span>
         </li>
         {%- endfor %}
-        {%- for lecture in site.data.talks.lectures limit: 2 %}
-        <li>
-          <span class="line-when">{{ lecture.when }}</span>
-          <span class="line-main">{{ lecture.title }}</span>
-          <span class="line-sub">{{ lecture.venue }}</span>
-        </li>
-        {%- endfor %}
       </ul>
     </div>
     <div>
