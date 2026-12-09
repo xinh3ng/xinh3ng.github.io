@@ -5,7 +5,8 @@
   <div class="row-body">
     <p class="meta-chip"><span class="dot" aria-hidden="true"></span>{% if post.kind %}<span class="meta-theme">{{ post.kind }}</span><span aria-hidden="true">·</span>{% endif %}<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
     <h3><a href="{{ post.url | relative_url }}">{{ post.short_title | default: post.title }}</a></h3>
-    {%- if post.dek %}<p class="summary">{{ post.dek }}</p>{% endif %}
+    {%- assign summary = post.dek | default: post.hook %}
+    {%- if summary %}<p class="summary">{{ summary }}</p>{% endif %}
   </div>
   {%- if thumb %}
   <a class="row-figure" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.thumb | relative_url }}" alt="" loading="lazy"></a>

@@ -3,7 +3,7 @@ title: "Gravity without gravitons in a balloon universe"
 authors: ["Heng, Xin"]
 date: 2026-12-09 # first public date
 venue: Zenodo
-theme: physics
+theme: science-ai
 doi: "10.5281/zenodo.25021454" # all versions
 pdf: /assets/pdf/gravity-without-gravitons.pdf # the posted v1.0 file (ballon-paper.pdf), byte for byte; the supplement stays on Zenodo
 figure: /assets/img/gravity-without-gravitons-figure-9.png
