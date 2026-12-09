@@ -1,11 +1,11 @@
 ---
-title: "Gravity without gravitons in a balloon universe"
+title: "Quantum gravity without gravitons in a balloon universe, tested on a quantum computer" # v1.1 title; v1.0 was "Gravity without gravitons in a balloon universe" (page address kept)
 authors: ["Heng, Xin"]
 date: 2026-12-09 # first public date
 venue: Zenodo
 theme: science-ai
 doi: "10.5281/zenodo.25021454" # all versions
-pdf: /assets/pdf/gravity-without-gravitons.pdf # the posted v1.0 file (ballon-paper.pdf), byte for byte; the supplement stays on Zenodo
+pdf: /assets/pdf/gravity-without-gravitons.pdf # the posted v1.1 file (ballon-paper.pdf), byte for byte; the supplement stays on Zenodo
 figure: /assets/img/gravity-without-gravitons-figure-9.png
 thumb: /assets/img/gravity-without-gravitons-figure-9.png
 card: /assets/img/gravity-without-gravitons-card.png
@@ -26,7 +26,7 @@ highlights:
   - headline: "The clock’s entanglement with the light, which gravity alone creates, is certified."
     key: "≥ 0.575"
     caption: "After a worst-case subtraction for measurement errors, the witness is at least 0.575, where unentangled states cannot exceed 1/2."
-# Abstract from the Zenodo record (v1.0), word for word.
+# Abstract from the Zenodo record (v1.0, unchanged in v1.1), word for word.
 abstract: >-
   Quantum gravity is famously hard to test. Imagine instead a balloon universe, a two-dimensional
   space with light in it. There, gravity has no gravitons, yet it is real and quantum, and a
@@ -50,13 +50,16 @@ abstract: >-
   before. We cannot build another universe, but we can build a quantum system that obeys that
   universe's law of quantum gravity.
 versions:
+  - version: v1.1
+    date: 2026-12-09
+    id: "10.5281/zenodo.25022653"
   - version: v1.0
     date: 2026-12-09
     id: "10.5281/zenodo.25021455"
 bibtex: |
   @misc{heng2026balloon,
     author    = {Heng, Xin},
-    title     = {Gravity without gravitons in a balloon universe},
+    title     = {Quantum gravity without gravitons in a balloon universe, tested on a quantum computer},
     year      = {2026},
     publisher = {Zenodo},
     note      = {Preprint},
