@@ -10,6 +10,9 @@
 - id: trustworthy
   title: Trustworthy AI
   line: "PERTURB separates what the evidence identifies from what it cannot, so a responsible-AI review can tell which explanations to rely on."
+- id: physics
+  title: Physics, Quantum Computing
+  line: "We cannot build another universe, but we can build a quantum system that obeys that universe's law of quantum gravity."
 - id: economics
   title: Economics (Retail, Market, Wall Street)
   line: "Retail offers and contribution margin, price impact in multi-asset trading, and the cross-section of stock returns."
