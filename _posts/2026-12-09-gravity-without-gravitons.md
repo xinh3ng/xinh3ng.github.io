@@ -8,11 +8,11 @@ thumb: /assets/img/blog/gravity-without-gravitons-figure-2.png
 card: /assets/img/blog/gravity-without-gravitons-card.png
 # Source: Xin's write-up lazy_agent/ballon/docs/papers/ballon-blog.tex (lazy_agent commit 5f411a90,
 # 9 Dec 2026). Published 9 Dec 2026, the day the paper went public on Zenodo (user's call). The
-# full-paper links use the Zenodo v1.0 DOI, as the write-up does; when arXiv announces, set both to
+# full-paper links use the permanent Zenodo DOI 10.5281/zenodo.25021454 (always the latest version; user, 9 Dec); when arXiv announces, set both to
 # https://arxiv.org/abs/<id> with link text "arXiv:<id>" and say "on arXiv" in the opening.
 ---
 
-In this study, we let a real quantum computer run the exact quantum gravity of a tiny two-dimensional universe, and gravity left all three of its fingerprints right where the math said it would, down to a clock entangled with light. To our knowledge, no quantum computer had done this before for any universe with light in it. This is the short version; the full paper, with the math, is on Zenodo: [doi:10.5281/zenodo.25021455](https://doi.org/10.5281/zenodo.25021455).
+In this study, we let a real quantum computer run the exact quantum gravity of a tiny two-dimensional universe, and gravity left all three of its fingerprints right where the math said it would, down to a clock entangled with light. To our knowledge, no quantum computer had done this before for any universe with light in it. This is the short version; the full paper, with the math, is on Zenodo: [doi:10.5281/zenodo.25021454](https://doi.org/10.5281/zenodo.25021454).
 
 ## The hardest experiment in physics
 
@@ -78,7 +78,7 @@ Removing a dimension also sorts quantum gravity’s puzzles by where they come f
 
 ## Further reading
 
-- The full paper: [doi:10.5281/zenodo.25021455](https://doi.org/10.5281/zenodo.25021455).
+- The full paper: [doi:10.5281/zenodo.25021454](https://doi.org/10.5281/zenodo.25021454).
 - A. Ashtekar and M. Varadarajan, Striking property of the gravitational Hamiltonian, Phys. Rev. D 50, 4944 (1994).
 - A. Ashtekar, Large quantum gravity effects: unforeseen limitations of the classical theory, Phys. Rev. Lett. 77, 4864 (1996).
 - V. Chandrasekaran, An algebraic quantization of gravity from the null cone, [arXiv:2611.34924](https://arxiv.org/abs/2611.34924) (2026).
