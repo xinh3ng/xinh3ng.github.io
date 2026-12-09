@@ -2,10 +2,11 @@
 title: "PERTURB: When Can We Trust a Feature Explanation?"
 authors: ["Heng, Xin"]
 date: 2026-11-12 # first public date
-venue: Zenodo
+venue: SSRN # moved from Zenodo (v1, 2026-11-12, doi 10.5281/zenodo.24157158), user 2026-12-08
 theme: trustworthy
-doi: "10.5281/zenodo.24157158" # all versions
-pdf: /assets/pdf/perturb.pdf # the posted v1 file, byte for byte
+ssrn: "7684599"
+doi: "10.2139/ssrn.7684599"
+pdf: /assets/pdf/perturb.pdf # the posted Zenodo v1 file, byte for byte (SSRN copy not yet in hand)
 figure: /assets/img/perturb-figure-1.png
 thumb: /assets/img/perturb-figure-1.png
 card: /assets/img/perturb-card.png
@@ -52,7 +53,7 @@ abstract: >-
   PERTURB separates what the evidence identifies from what it cannot, so a responsible-AI review
   can tell which explanations to rely on.
 versions:
-  - version: v1
+  - version: Zenodo v1
     date: 2026-11-12
     id: "10.5281/zenodo.24157159"
 bibtex: |
@@ -60,9 +61,9 @@ bibtex: |
     author    = {Heng, Xin},
     title     = {{PERTURB}: When Can We Trust a Feature Explanation?},
     year      = {2026},
-    publisher = {Zenodo},
+    publisher = {SSRN},
     note      = {Preprint},
-    doi       = {10.5281/zenodo.24157158},
-    url       = {https://doi.org/10.5281/zenodo.24157158}
+    doi       = {10.2139/ssrn.7684599},
+    url       = {https://ssrn.com/abstract=7684599}
   }
 ---

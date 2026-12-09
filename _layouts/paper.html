@@ -78,7 +78,7 @@ layout: default
         {%- if page.arxiv %}{% assign version_url = "https://arxiv.org/abs/" | append: version.id %}{% else %}{% assign version_url = "https://doi.org/" | append: version.id %}{% endif %}
         {% if version.id %}<a href="{{ version_url }}">{{ version.version }}</a>{% else %}{{ version.version }}{% endif %} ({{ version.date | date: "%b %-d, %Y" }}){% unless forloop.last %},{% endunless %}
         {%- endfor %}.
-        {%- unless page.arxiv %} Cite all versions with <a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a>.{% endunless %}
+        {%- unless page.arxiv %} Cite {% unless page.ssrn %}all versions {% endunless %}with <a href="https://doi.org/{{ page.doi }}">{{ page.doi }}</a>.{% endunless %}
       </p>
       {%- endif %}
     </section>

@@ -2,10 +2,11 @@
 title: "SilentEvo: How Proactive Agents Learn What to Check, Keep, and Change"
 authors: ["Heng, Xin"]
 date: 2026-11-12 # first public date
-venue: Zenodo
+venue: SSRN # moved from Zenodo (v1 2026-11-12, v2 2026-11-16, doi 10.5281/zenodo.24157368), user 2026-12-08
 theme: self-improving
-doi: "10.5281/zenodo.24157368" # all versions
-pdf: /assets/pdf/silentevo.pdf # the posted v2 file, byte for byte
+ssrn: "7685374"
+doi: "10.2139/ssrn.7685374"
+pdf: /assets/pdf/silentevo.pdf # the posted Zenodo v2 file, byte for byte (SSRN copy not yet in hand)
 figure: /assets/img/silentevo-figure-1.png
 thumb: /assets/img/silentevo-figure-1.png
 card: /assets/img/silentevo-card.png
@@ -48,10 +49,10 @@ abstract: >-
   learned editing settings hold on 128 locked fresh streams (p = 7 × 10<sup>−12</sup>).
 # Newest first. The id is each version's own DOI.
 versions:
-  - version: v2
+  - version: Zenodo v2
     date: 2026-11-16
     id: "10.5281/zenodo.24283813"
-  - version: v1
+  - version: Zenodo v1
     date: 2026-11-12
     id: "10.5281/zenodo.24157369"
 bibtex: |
@@ -59,9 +60,9 @@ bibtex: |
     author    = {Heng, Xin},
     title     = {{SilentEvo}: How Proactive Agents Learn What to Check, Keep, and Change},
     year      = {2026},
-    publisher = {Zenodo},
+    publisher = {SSRN},
     note      = {Preprint},
-    doi       = {10.5281/zenodo.24157368},
-    url       = {https://doi.org/10.5281/zenodo.24157368}
+    doi       = {10.2139/ssrn.7685374},
+    url       = {https://ssrn.com/abstract=7685374}
   }
 ---
