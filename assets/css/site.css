@@ -1123,6 +1123,10 @@ mark.placeholder {
   list-style: none;
 }
 
+.talk + .talk {
+  margin-top: 14px;
+}
+
 .talk {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
@@ -1167,6 +1171,75 @@ mark.placeholder {
 
 .talk details p {
   margin: 10px 0 0;
+}
+
+/* A talk with a write-up: photo, summary and the questions it answered (Media page). */
+.talk {
+  scroll-margin-top: 84px;
+}
+
+.talk-photo {
+  margin: 16px 0 0;
+}
+
+.talk-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-surface);
+}
+
+.talk-photo figcaption {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.talk-summary {
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.talk-questions {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: talk-question;
+}
+
+.talk-questions li {
+  padding: 14px 0 0;
+  border-top: 1px solid var(--border);
+  counter-increment: talk-question;
+}
+
+.talk-questions li + li {
+  margin-top: 14px;
+}
+
+.talk-questions h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.talk-questions h4::before {
+  content: counter(talk-question, decimal-leading-zero) " ";
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.talk-questions p {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 15.5px;
+  line-height: 1.6;
 }
 
 .bio-box p {

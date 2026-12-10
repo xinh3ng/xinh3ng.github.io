@@ -18,20 +18,49 @@ description: "Talks, press coverage and a speaker kit for Xin Heng."
   <h2 id="talks-heading">Talks</h2>
   <ul class="talk-list">
     {%- for talk in site.data.talks.talks %}
-    <li class="talk">
+    <li class="talk"{% if talk.id %} id="{{ talk.id }}"{% endif %}>
       <span class="talk-when">{{ talk.when }}</span>
       <div class="talk-body">
         <p class="talk-kind">{{ talk.kind }} · {{ talk.venue }}{% if talk.place %} · {{ talk.place }}{% endif %}</p>
         <h3>{{ talk.title }}</h3>
+        {%- assign n_papers = talk.papers | size %}
         {%- assign has_slides = false %}{% if talk.slides and talk.slides != "" %}{% assign has_slides = true %}{% endif %}
         {%- assign has_video = false %}{% if talk.video and talk.video != "" %}{% assign has_video = true %}{% endif %}
-        {%- if talk.paper or has_slides or has_video %}
+        {%- if n_papers > 0 or has_slides or has_video %}
         <p class="links">
           {%- assign sep = false %}
-          {%- if talk.paper %}<a href="{{ '/papers/' | append: talk.paper | append: '/' | relative_url }}">Paper</a>{% assign sep = true %}{% endif %}
+          {%- if n_papers == 1 %}<a href="{{ '/papers/' | append: talk.papers.first | append: '/' | relative_url }}">Paper</a>{% assign sep = true %}
+          {%- elsif n_papers > 1 %}Papers:
+          {%- for slug in talk.papers %}
+          {%- assign paper_url = '/papers/' | append: slug | append: '/' %}
+          {%- assign paper_doc = site.papers | where: "url", paper_url | first %}
+          {%- unless forloop.first %}<span aria-hidden="true"> ·</span>{% endunless %} <a href="{{ paper_url | relative_url }}">{{ paper_doc.title | split: ":" | first }}</a>
+          {%- endfor %}{% assign sep = true %}
+          {%- endif %}
           {%- if has_slides %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.slides }}">Slides</a>{% assign sep = true %}{% endif %}
           {%- if has_video %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.video }}">Video</a>{% endif %}
         </p>
+        {%- endif %}
+        {%- if talk.photo %}
+        <figure class="talk-photo">
+          <img src="{{ talk.photo | relative_url }}" alt="{{ talk.photo_alt }}" loading="lazy">
+          {%- if talk.photo_caption %}
+          <figcaption>{{ talk.photo_caption }}</figcaption>
+          {%- endif %}
+        </figure>
+        {%- endif %}
+        {%- if talk.summary %}
+        <p class="talk-summary">{{ talk.summary }}</p>
+        {%- endif %}
+        {%- if talk.questions %}
+        <ol class="talk-questions">
+          {%- for item in talk.questions %}
+          <li>
+            <h4>{{ item.q }}</h4>
+            <p>{{ item.a }}</p>
+          </li>
+          {%- endfor %}
+        </ol>
         {%- endif %}
         {%- if talk.abstract %}
         <details>

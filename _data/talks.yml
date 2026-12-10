@@ -1,12 +1,14 @@
-# Talks, newest first. "when" is shown as written. "paper" links a talk to a paper page by its
-# file name; "slides" and "video" are links, shown only when set.
+# Talks, newest first. "when" is shown as written; "id" is the talk's anchor on the Media page.
+# "papers" links a talk to paper pages by file name; "slides" and "video" are links, shown only
+# when set. "photo", "summary" and "questions" are optional and appear on the Media page.
 talks:
   - when: "2027"
+    id: aim-2027
     kind: Invited talk
     title: "LazyAgent: Demand-Driven Execution and Physical Operations for Agentic Programs"
     venue: AIM 2027
     place: Orlando, FL
-    paper: lazyagent
+    papers: [lazyagent]
     slides: ""
     video: ""
     abstract: >-
@@ -20,10 +22,66 @@ talks:
       On the same standing graph this saves about 42% of measured CPU on production scientific
       workflows and about 52% of container time on a live multi-repository release gate.
 
+  # Sources: the user's deck "My Research - Xin H at Meituan" (private in Drive, so not linked) and
+  # the session poster (title, date, four questions). The poster itself is not published: a Meituan
+  # employee's name and staff ID are tiled across it as a watermark. Figures match the paper pages.
   - when: "Nov 2026"
-    kind: Talk
-    title: Agent research
+    id: meituan-2026
+    kind: Invited talk
+    title: "Agent Collaboration and Retail AI in Practice"
     venue: Meituan
     place: Beijing, China
+    papers: [global-coherence, lazyagent, stobasket, perturb]
     slides: ""
     video: ""
+    photo: /assets/img/media/meituan-2026-talk.jpg
+    photo_alt: "Xin Heng, holding a microphone, presents a slide titled About Tote Technologies to colleagues seated around a conference table with laptops."
+    photo_caption: "Opening the talk at Meituan’s Beijing headquarters, November 9, 2026."
+    summary: >-
+      A 90-minute invited talk in Meituan’s software and hardware services tech series, given in
+      person at its Beijing headquarters and streamed on Zoom. Its subject was agent organizational
+      design: treat a team of AI agents the way an organizational designer treats a company, and
+      decide who must know what before acting, who owns a shared decision, and which work should
+      happen at all. The method was set out on the fourth slide: not AI for physics or AI for
+      mathematics, but physics and mathematics for AI. The session’s poster posed four questions;
+      here is how the talk answered them.
+    questions:
+      - q: "What are the mathematical limits of reliable collaboration in an agent team?"
+        a: >-
+          Every agent can be right while the team is wrong. In the talk’s in-car cockpit, four
+          agents (vision, acoustic, vehicle and navigation) must get a passenger to the airport on
+          time. Without the outside temperature, navigation cannot tell a mild day from one on which
+          a winter rule reserves battery for heating, and no amount of intelligence recovers that
+          fact. Global Coherence makes this exact: a frontier LLM solves 40/40 revision tasks when
+          it sees the deciding event, and with the event hidden, no arm that reasons longer, votes
+          or splits into roles significantly beats chance. So design the information before the
+          intelligence: certify a sufficient context, check that local views fit one possible
+          world, and give each shared limit one owner. Models propose; the harness commits. A
+          manager-led team turns out to be a star, a star is a tree, and under the paper’s overlap
+          conditions, compatible views on a tree always glue into one shared state.
+      - q: "Beyond step-by-step plan-then-execute agent workflows, what new ideas are there?"
+        a: >-
+          Plan broadly, execute selectively. LazyAgent runs a ready step only if the current request
+          needs it, decided in one backward pass over the plan with no model call. A standing
+          release plan can fix checkout, repair search and build a coverage report; when today’s
+          request is the checkout fix, search and coverage wait for their own request. Measured
+          live, that saves 51.7% and 52.1% of container time on release gates and 24.0% of dollars
+          in a LangGraph application, with no losses. The organizational reading: a team’s charter
+          says what it can deliver; the request decides what it does today.
+      - q: "What counterintuitive choices hide in marketing recommendations?"
+        a: >-
+          Two losing offers can form one profitable set. In StoBasket’s constructed example,
+          upgrading to premium patties loses $1.00 on its own and adding cheddar loses $0.30, yet
+          offering both earns +$2.60. A pipeline that rejects every losing first move never reaches
+          the pair, just as two teams that each veto their own losing move never propose the
+          winning bundle. StoBasket chooses upsells and cross-sells jointly and exactly, in 0.13 ms
+          per basket at the median. PERTURB brings the same discipline to explanations: a claim
+          such as “education mattered most” is certified only if it holds in every population the
+          evidence allows.
+      - q: "How do AI products land in the US point-of-sale market?"
+        a: >-
+          The session closed with an open discussion on landing research safely in products for US
+          convenience and fuel retail, where Tote’s point-of-sale software runs. The research is
+          explicit about what it has not yet shown: StoBasket’s evidence is a calibrated simulation,
+          and its next step is a retailer field test that logs each displayed offer, its allocation
+          probability and the shopper’s response.

@@ -138,7 +138,8 @@ layout: default
         <li>
           <span class="line-when">{{ talk.when }}</span>
           <span class="line-main">{{ talk.kind }}, {{ talk.venue }}{% if talk.place %}, {{ talk.place }}{% endif %}</span>
-          <span class="line-sub">{% if talk.paper %}<a href="{{ '/papers/' | append: talk.paper | append: '/' | relative_url }}">{{ talk.title }}</a>{% else %}{{ talk.title }}{% endif %}</span>
+          {%- assign n_papers = talk.papers | size %}
+          <span class="line-sub">{% if n_papers == 1 %}<a href="{{ '/papers/' | append: talk.papers.first | append: '/' | relative_url }}">{{ talk.title }}</a>{% elsif talk.id %}<a href="{{ '/media/' | relative_url }}#{{ talk.id }}">{{ talk.title }}</a>{% else %}{{ talk.title }}{% endif %}</span>
         </li>
         {%- endfor %}
       </ul>

@@ -3,7 +3,7 @@ layout: default
 ---
 {%- assign pdf_file = site.static_files | where: "path", page.pdf | first %}
 {%- assign heading = page.short_title | default: page.title %}
-{%- assign paper_talks = site.data.talks.talks | where: "paper", page.slug %}
+{%- assign paper_talks = site.data.talks.talks | where: "papers", page.slug %}
 <article class="paper">
   <header class="paper-head wrap">
     <p class="crumb"><a href="{{ '/papers/' | relative_url }}">← All papers</a></p>
@@ -26,7 +26,7 @@ layout: default
       {%- endif %}
       <a class="btn" href="#cite">Cite</a>
       {%- for talk in paper_talks %}
-      <a class="btn" href="{{ '/media/' | relative_url }}#talks">Talk · {{ talk.venue }}</a>
+      <a class="btn" href="{{ '/media/' | relative_url }}#{{ talk.id | default: 'talks' }}">Talk · {{ talk.venue }}</a>
       {%- endfor %}
     </div>
   </header>
