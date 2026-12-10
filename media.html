@@ -21,8 +21,27 @@ description: "Talks, press coverage and a speaker kit for Xin Heng."
     <li class="talk"{% if talk.id %} id="{{ talk.id }}"{% endif %}>
       <span class="talk-when">{{ talk.when }}</span>
       <div class="talk-body">
+        {%- if talk.logo %}
+        <a class="talk-logo" href="{{ talk.logo_url }}"><img src="{{ talk.logo | relative_url }}" alt="{{ talk.venue }}" width="{{ talk.logo_width }}" height="{{ talk.logo_height }}"></a>
+        {%- endif %}
         <p class="talk-kind">{{ talk.kind }} · {{ talk.venue }}{% if talk.place %} · {{ talk.place }}{% endif %}</p>
-        <h3>{{ talk.title }}</h3>
+        <h3>{{ talk.headline | default: talk.title }}</h3>
+        {%- if talk.story %}
+        <div class="talk-story">{{ talk.story | markdownify }}</div>
+        {%- endif %}
+        {%- if talk.photos %}
+        <div class="talk-photos">
+          {%- for photo in talk.photos %}
+          {%- assign ratio = photo.width | times: 1.0 | divided_by: photo.height | round: 3 %}
+          <figure style="--ratio: {{ ratio }}">
+            <a href="{{ photo.src | relative_url }}"><img src="{{ photo.src | relative_url }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"></a>
+            {%- if photo.caption %}
+            <figcaption>{{ photo.caption }}</figcaption>
+            {%- endif %}
+          </figure>
+          {%- endfor %}
+        </div>
+        {%- endif %}
         {%- assign n_papers = talk.papers | size %}
         {%- assign has_slides = false %}{% if talk.slides and talk.slides != "" %}{% assign has_slides = true %}{% endif %}
         {%- assign has_video = false %}{% if talk.video and talk.video != "" %}{% assign has_video = true %}{% endif %}
@@ -40,27 +59,6 @@ description: "Talks, press coverage and a speaker kit for Xin Heng."
           {%- if has_slides %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.slides }}">Slides</a>{% assign sep = true %}{% endif %}
           {%- if has_video %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.video }}">Video</a>{% endif %}
         </p>
-        {%- endif %}
-        {%- if talk.photo %}
-        <figure class="talk-photo">
-          <img src="{{ talk.photo | relative_url }}" alt="{{ talk.photo_alt }}" loading="lazy">
-          {%- if talk.photo_caption %}
-          <figcaption>{{ talk.photo_caption }}</figcaption>
-          {%- endif %}
-        </figure>
-        {%- endif %}
-        {%- if talk.summary %}
-        <p class="talk-summary">{{ talk.summary }}</p>
-        {%- endif %}
-        {%- if talk.questions %}
-        <ol class="talk-questions">
-          {%- for item in talk.questions %}
-          <li>
-            <h4>{{ item.q }}</h4>
-            <p>{{ item.a }}</p>
-          </li>
-          {%- endfor %}
-        </ol>
         {%- endif %}
         {%- if talk.abstract %}
         <details>

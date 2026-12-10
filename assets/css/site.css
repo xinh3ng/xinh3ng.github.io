@@ -1173,73 +1173,63 @@ mark.placeholder {
   margin: 10px 0 0;
 }
 
-/* A talk with a write-up: photo, summary and the questions it answered (Media page). */
+/* A talk written up as a story (Media page): host logo, story, photos side by side. */
 .talk {
   scroll-margin-top: 84px;
 }
 
-.talk-photo {
-  margin: 16px 0 0;
+.talk-logo {
+  float: right;
+  margin: 0 0 10px 18px;
 }
 
-.talk-photo img {
+.talk-logo img {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+
+.talk-story {
+  margin-top: 12px;
+}
+
+.talk-story p {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.talk-story p:first-child {
+  font-size: 17px;
+}
+
+.talk-photos {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin: 18px 0 14px;
+}
+
+/* Each figure grows by its aspect ratio (--ratio = width / height), so the photos share one height. */
+.talk-photos figure {
+  flex: var(--ratio, 1) 1 0;
+  min-width: 0;
+  margin: 0;
+}
+
+.talk-photos img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--border);
-  border-radius: var(--radius-surface);
+  border-radius: var(--radius-box);
 }
 
-.talk-photo figcaption {
+.talk-photos figcaption {
   margin: 8px 0 0;
   color: var(--text-secondary);
   font-size: 14px;
   line-height: 1.5;
-}
-
-.talk-summary {
-  margin: 16px 0 0;
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.talk-questions {
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: talk-question;
-}
-
-.talk-questions li {
-  padding: 14px 0 0;
-  border-top: 1px solid var(--border);
-  counter-increment: talk-question;
-}
-
-.talk-questions li + li {
-  margin-top: 14px;
-}
-
-.talk-questions h4 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-
-.talk-questions h4::before {
-  content: counter(talk-question, decimal-leading-zero) " ";
-  color: var(--accent-text);
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 500;
-}
-
-.talk-questions p {
-  margin: 6px 0 0;
-  color: var(--text-secondary);
-  font-size: 15.5px;
-  line-height: 1.6;
 }
 
 .bio-box p {
@@ -2015,6 +2005,19 @@ mark.placeholder {
 }
 
 @media (max-width: 640px) {
+  .talk-photos {
+    flex-direction: column;
+  }
+
+  .talk-photos figure {
+    flex: none;
+    width: 100%;
+  }
+
+  .talk-logo img {
+    height: 22px;
+  }
+
   body {
     font-size: 16px;
   }
