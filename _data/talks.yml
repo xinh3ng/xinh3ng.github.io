@@ -3,6 +3,43 @@
 # when set. On the Media page, "headline" replaces the title, and "logo", "story" (Markdown) and
 # "photos" (width and height in pixels) are optional.
 talks:
+  # Accepted to WMAC 2027, an AAAI-27 workshop, not the AAAI main conference (decision email of
+  # 10 Dec 2026: 30 of 130+ accepted; Feb 23, 2027, Montréal; non-archival; format announced
+  # later). Listed first: it is the news, and AIM 2027's date is unknown. The workshop title differs
+  # from the Global Coherence paper; the user calls it "my coherence paper", so it links there.
+  # Logo: Wikimedia Commons "AAAI logo (2023).svg", public domain, from aaai.org's logo page.
+  - when: "Feb 2027"
+    id: wmac-2027
+    kind: Accepted paper
+    title: "Local-to-Global Coherence in Multi-Agent Systems: What a Smarter LLM Cannot Fix"
+    headline: "Xin Heng’s Paper on Multi-Agent Coherence Accepted at AAAI-27 Workshop"
+    venue: WMAC 2027 at AAAI-27
+    place: Montréal, Canada
+    logo: /assets/img/media/aaai-logo.png
+    logo_alt: AAAI
+    logo_url: "https://aaai.org/conference/aaai/aaai-27/"
+    logo_width: 517
+    logo_height: 120
+    logo_display_height: 42
+    papers: [global-coherence]
+    slides: ""
+    video: ""
+    story: |
+      Xin Heng’s paper *Local-to-Global Coherence in Multi-Agent Systems: What a Smarter LLM Cannot
+      Fix* has been accepted to [WMAC 2027](https://multiagents.org/2027/), the
+      [AAAI-27](https://aaai.org/conference/aaai/aaai-27/) Workshop on Measuring Collective
+      Intelligence in Agentic Systems. The workshop received more than 130 submissions and
+      accepted 30. The paper will be presented at the workshop in Montréal on February 23, 2027.
+
+      The paper asks why a team of AI agents can be wrong when every agent is right, and what a
+      smarter model cannot fix. It builds on Xin’s [Global Coherence](/papers/global-coherence/)
+      paper, which shows that when the deciding fact is missing from what the agents see, no amount
+      of extra reasoning, debate or voting recovers it. The fix lies in how the team is organized:
+      a sufficient shared context, a check that the agents’ views fit together, and a harness that
+      owns the shared state.
+
+      Xin Heng is from [Tote AI](https://www.linkedin.com/company/tote-ai/posts/).
+
   - when: "2027"
     id: aim-2027
     kind: Invited talk

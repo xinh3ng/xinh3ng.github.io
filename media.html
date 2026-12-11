@@ -22,7 +22,7 @@ description: "Talks, press coverage and a speaker kit for Xin Heng."
       <span class="talk-when">{{ talk.when }}</span>
       <div class="talk-body">
         {%- if talk.logo %}
-        <a class="talk-logo" href="{{ talk.logo_url }}"><img src="{{ talk.logo | relative_url }}" alt="{{ talk.venue }}" width="{{ talk.logo_width }}" height="{{ talk.logo_height }}"></a>
+        <a class="talk-logo" href="{{ talk.logo_url }}"{% if talk.logo_display_height %} style="--logo-h: {{ talk.logo_display_height }}px"{% endif %}><img src="{{ talk.logo | relative_url }}" alt="{{ talk.logo_alt | default: talk.venue }}" width="{{ talk.logo_width }}" height="{{ talk.logo_height }}"></a>
         {%- endif %}
         <p class="talk-kind">{{ talk.kind }} · {{ talk.venue }}{% if talk.place %} · {{ talk.place }}{% endif %}</p>
         <h3>{{ talk.headline | default: talk.title }}</h3>
