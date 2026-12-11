@@ -13,7 +13,7 @@ talks:
     id: wmac-2027
     kind: Accepted paper
     title: "Local-to-Global Coherence in Multi-Agent Systems: What a Smarter LLM Cannot Fix"
-    headline: "Xin Heng’s Paper on Multi-Agent Coherence Accepted at AAAI-27 Workshop"
+    headline: "Xin Heng’s Paper on Multi-Agent Coherence Accepted at AAAI-27" # user’s wording; the story names the workshop
     venue: WMAC 2027 at AAAI-27
     place: Montréal, Canada
     logo: /assets/img/media/aaai-logo.png
