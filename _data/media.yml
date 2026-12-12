@@ -1,4 +1,11 @@
 # Press coverage and product recognition, newest first: headline, outlet, date, link.
+# Primary (theprimary.com, AI-Tech, "By Primary News Team", 11 Dec 2026) reports the LazyAgent
+# preprint with Xin's answers to its questions; the user shared it on LinkedIn the same day.
+- when: "December 11, 2026"
+  outlet: Primary
+  title: "Demand-driven execution spares autonomous agents from running unneeded computational tasks"
+  note: On LazyAgent, with Xin Heng’s answers to Primary’s questions.
+  url: "https://theprimary.com/ai-tech/2026-12-11/demand-driven-execution-spares-autonomous-agents-from-running-unneeded-computational-tasks"
 - when: "October 1, 2026"
   outlet: Retail Tech Innovation Hub
   title: "Huck’s Market, Loop Neighborhood Markets, Spinx onboard as Tote AI launch HQ Genie AI store solution"
