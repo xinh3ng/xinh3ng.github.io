@@ -1190,6 +1190,54 @@ mark.placeholder {
   height: var(--logo-h, 30px);
 }
 
+.talk-headline a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.talk-headline a:hover {
+  color: var(--accent-text);
+}
+
+/* The link to share a talk: a copy button and the address itself. */
+.talk-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.talk-url {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.talk-url:hover {
+  color: var(--accent-text);
+}
+
+/* A talk's own page. */
+.talk-page {
+  padding-top: 48px;
+  padding-bottom: 24px;
+}
+
+.talk-single h1.talk-headline {
+  margin: 6px 0 4px;
+  font-size: 28px;
+  line-height: 1.25;
+}
+
 .talk-story {
   margin-top: 12px;
 }

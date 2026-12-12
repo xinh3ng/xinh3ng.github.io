@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Make the 1200 x 630 link-preview cards: one per paper and one for the site.
+"""Make the 1200 x 630 link-preview cards: one per paper, post and talk, and one for the site.
 
 A paper card shows the meta line, the short title and, once the PNG is in the repo, Figure 1.
 Rerun it after adding a paper, a figure or a new version:
 
     python3 githubio/tools/make-cards.py
+
+Name kinds to render only those, for example `python3 githubio/tools/make-cards.py talks`
+(kinds: papers, posts, talks, site).
 
 It needs Google Chrome; it renders each card as a page and saves a screenshot. Standard
 library only.
@@ -16,6 +19,7 @@ import html
 import re
 import struct
 import subprocess
+import sys
 import tempfile
 from datetime import date
 from pathlib import Path
@@ -142,7 +146,9 @@ def main() -> None:
     author = config["author.name"]
     host = config["url"].removeprefix("https://").removeprefix("http://")
 
-    for path in sorted((SITE / "_papers").glob("*.md")):
+    kinds = set(sys.argv[1:]) or {"papers", "posts", "talks", "site"}
+
+    for path in sorted((SITE / "_papers").glob("*.md")) if "papers" in kinds else []:
         paper = read_front_matter(path)
         if paper.get("published") == "false":
             continue
@@ -154,7 +160,7 @@ def main() -> None:
         render(card_html(meta, title, None, author, host, figure), SITE / paper["card"].lstrip("/"))
 
     # Blog posts that name a card get one: kind and date, the title, and the post's chart if any.
-    for path in sorted((SITE / "_posts").glob("*.md")):
+    for path in sorted((SITE / "_posts").glob("*.md")) if "posts" in kinds else []:
         post = read_front_matter(path)
         if not post.get("card") or post.get("published") == "false":
             continue
@@ -165,9 +171,23 @@ def main() -> None:
         title = post.get("short_title") or post["title"]
         render(card_html(meta, title, None, author, host, figure), SITE / post["card"].lstrip("/"))
 
-    tagline = config.get("author.tagline", "")
-    tagline = None if "[XIN:" in tagline else tagline
-    render(card_html(None, author, tagline, "", host, None), SITE / config["site_card"].lstrip("/"))
+    # Talks that name a card get one: kind, venue and date, the headline, and a photo or logo.
+    for path in sorted((SITE / "_talks").glob("*.md")) if "talks" in kinds else []:
+        talk = read_front_matter(path)
+        if not talk.get("card"):
+            continue
+        when = talk.get("when")
+        when = None if when and when in talk.get("venue", "") else when  # "AIM 2027 · 2027"
+        meta = " · ".join(filter(None, [talk.get("kind"), talk.get("venue"), when]))
+        figure = SITE / talk["figure"].lstrip("/") if talk.get("figure") else None
+        figure = figure if figure and figure.exists() else None
+        title = talk.get("headline") or talk["title"]
+        render(card_html(meta, title, None, author, host, figure), SITE / talk["card"].lstrip("/"))
+
+    if "site" in kinds:
+        tagline = config.get("author.tagline", "")
+        tagline = None if "[XIN:" in tagline else tagline
+        render(card_html(None, author, tagline, "", host, None), SITE / config["site_card"].lstrip("/"))
 
 
 if __name__ == "__main__":

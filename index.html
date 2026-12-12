@@ -4,7 +4,8 @@ layout: default
 {%- assign papers = site.papers | sort: "date" | reverse %}
 {%- assign newest_paper = papers | first %}
 {%- assign newest_post = site.posts | first %}
-{%- assign next_talk = site.data.talks.talks | first %}
+{%- assign talks = site.talks | sort: "order" %}
+{%- assign next_talk = talks | first %}
 {%- assign initials = site.author.name | split: " " %}
 {%- assign has_email = false %}{% if site.author.email and site.author.email != "" %}{% assign has_email = true %}{% endif %}
 
@@ -35,7 +36,7 @@ layout: default
       <li><span class="latest-label">On the blog</span><a href="{{ newest_post.url | relative_url }}">{{ newest_post.short_title | default: newest_post.title }}</a><span class="latest-when">{{ newest_post.date | date: "%b %-d" }}</span></li>
       {%- endif %}
       {%- if next_talk %}
-      <li><span class="latest-label">{{ next_talk.kind }}</span><a href="{{ '/media/' | relative_url }}#talks">{{ next_talk.venue }}{% if next_talk.place %}, {{ next_talk.place | split: "," | first }}{% endif %}</a><span class="latest-when">{{ next_talk.when }}</span></li>
+      <li><span class="latest-label">{{ next_talk.kind }}</span><a href="{{ next_talk.url | relative_url }}">{{ next_talk.venue }}{% if next_talk.place %}, {{ next_talk.place | split: "," | first }}{% endif %}</a><span class="latest-when">{{ next_talk.when }}</span></li>
       {%- endif %}
     </ul>
   </div>
@@ -134,12 +135,11 @@ layout: default
     <div>
       <h3 class="col-label">Talks</h3>
       <ul class="line-list">
-        {%- for talk in site.data.talks.talks limit: 3 %}
+        {%- for talk in talks limit: 3 %}
         <li>
           <span class="line-when">{{ talk.when }}</span>
           <span class="line-main">{{ talk.kind }}, {{ talk.venue }}{% if talk.place %}, {{ talk.place }}{% endif %}</span>
-          {%- assign n_papers = talk.papers | size %}
-          <span class="line-sub">{% if n_papers == 1 %}<a href="{{ '/papers/' | append: talk.papers.first | append: '/' | relative_url }}">{{ talk.title }}</a>{% elsif talk.id %}<a href="{{ '/media/' | relative_url }}#{{ talk.id }}">{{ talk.title }}</a>{% else %}{{ talk.title }}{% endif %}</span>
+          <span class="line-sub"><a href="{{ talk.url | relative_url }}">{{ talk.title }}</a></span>
         </li>
         {%- endfor %}
       </ul>

@@ -14,7 +14,7 @@ Plain Jekyll with no theme, built by GitHub Pages itself.
 | `_data/themes.yml` | Research themes; each paper names one |
 | `_data/highlights.yml` | The number strip on the home page |
 | `_data/industry.yml` | "Built in industry" cards on the home page |
-| `_data/talks.yml` | Talks (the Media page) |
+| `_talks/` | Talks: one file each, listed on the Media page, each with its own page at `/media/<file name>/` |
 | `_data/media.yml` | Press coverage (the Media page) |
 | `_data/publications.yml` | Papers and articles without their own page |
 | `_data/patents.yml` | Granted patents and applications |
@@ -63,8 +63,11 @@ there is a first post.
 
 ## Add a talk or a press item
 
-Add an entry at the top of `talks.talks` or `media` in `_data/`. Set `paper:` on a talk to link it
-to a paper page, and `slides:` or `video:` once they exist.
+A talk is one file in `_talks/`; copy an existing one. Its body is the story, in Markdown, and
+`order:` sets its place on the Media page (1 is first). `papers:` links it to paper pages, and
+`slides:` or `video:` show once they exist. The talk's page is `/media/<file name>/`, and every
+card has a Copy link button. Run `python3 tools/make-cards.py talks` for its link-preview card. A
+press item is an entry at the top of `_data/media.yml`.
 
 ## Publish
 

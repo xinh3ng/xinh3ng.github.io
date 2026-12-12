@@ -1,0 +1,68 @@
+{%- comment -%}
+  One talk as a card. The Media page lists every talk this way, and each talk's own page shows its
+  card alone. include.talk is the talk document, include.story its rendered body, and
+  include.single is true on the talk's own page (an h1, with no link to itself).
+{%- endcomment -%}
+{%- assign talk = include.talk %}
+{%- assign headline = talk.headline | default: talk.title %}
+{%- comment -%} The last word never breaks, so "AAAI-27" or a lone word never ends up alone on a line. {%- endcomment -%}
+{%- assign headline_words = headline | split: " " %}
+{%- capture headline_html %}{{ headline_words | pop | join: " " }} <span class="nowrap">{{ headline_words | last }}</span>{% endcapture %}
+{%- assign share_url = talk.url | absolute_url %}
+<span class="talk-when">{{ talk.when }}</span>
+<div class="talk-body">
+  {%- if talk.logo %}
+  <a class="talk-logo" href="{{ talk.logo_url }}"{% if talk.logo_display_height %} style="--logo-h: {{ talk.logo_display_height }}px"{% endif %}><img src="{{ talk.logo | relative_url }}" alt="{{ talk.logo_alt | default: talk.venue }}" width="{{ talk.logo_width }}" height="{{ talk.logo_height }}"></a>
+  {%- endif %}
+  <p class="talk-kind">{{ talk.kind }} · {{ talk.venue }}{% if talk.place %} · {{ talk.place }}{% endif %}</p>
+  {%- if include.single %}
+  <h1 class="talk-headline">{{ headline_html }}</h1>
+  {%- else %}
+  <h3 class="talk-headline"><a href="{{ talk.url | relative_url }}">{{ headline_html }}</a></h3>
+  {%- endif %}
+  {%- assign story = include.story | strip %}
+  {%- if story != "" %}
+  <div class="talk-story">{{ story }}</div>
+  {%- endif %}
+  {%- if talk.photos %}
+  <div class="talk-photos">
+    {%- for photo in talk.photos %}
+    {%- assign ratio = photo.width | times: 1.0 | divided_by: photo.height | round: 3 %}
+    <figure style="--ratio: {{ ratio }}">
+      <a href="{{ photo.src | relative_url }}"><img src="{{ photo.src | relative_url }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"></a>
+      {%- if photo.caption %}
+      <figcaption>{{ photo.caption }}</figcaption>
+      {%- endif %}
+    </figure>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  {%- assign n_papers = talk.papers | size %}
+  {%- assign has_slides = false %}{% if talk.slides and talk.slides != "" %}{% assign has_slides = true %}{% endif %}
+  {%- assign has_video = false %}{% if talk.video and talk.video != "" %}{% assign has_video = true %}{% endif %}
+  {%- if n_papers > 0 or has_slides or has_video %}
+  <p class="links">
+    {%- assign sep = false %}
+    {%- if n_papers == 1 %}<a href="{{ '/papers/' | append: talk.papers.first | append: '/' | relative_url }}">Paper</a>{% assign sep = true %}
+    {%- elsif n_papers > 1 %}Papers:
+    {%- for slug in talk.papers %}
+    {%- assign paper_url = '/papers/' | append: slug | append: '/' %}
+    {%- assign paper_doc = site.papers | where: "url", paper_url | first %}
+    {%- unless forloop.first %}<span aria-hidden="true"> ·</span>{% endunless %} <a href="{{ paper_url | relative_url }}">{{ paper_doc.title | split: ":" | first }}</a>
+    {%- endfor %}{% assign sep = true %}
+    {%- endif %}
+    {%- if has_slides %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.slides }}">Slides</a>{% assign sep = true %}{% endif %}
+    {%- if has_video %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.video }}">Video</a>{% endif %}
+  </p>
+  {%- endif %}
+  {%- if talk.abstract %}
+  <details{% if include.single %} open{% endif %}>
+    <summary>Talk abstract</summary>
+    <p>{{ talk.abstract }}</p>
+  </details>
+  {%- endif %}
+  <div class="talk-share">
+    <button class="btn btn-small" type="button" data-copy-text="{{ share_url }}">Copy link</button>
+    <a class="talk-url" href="{{ talk.url | relative_url }}">{{ share_url | remove_first: "https://" }}</a>
+  </div>
+</div>

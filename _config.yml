@@ -80,6 +80,10 @@ collections:
   papers:
     output: true
     permalink: /papers/:name/
+  # One file per talk; each gets its own page, so a talk has a link to share.
+  talks:
+    output: true
+    permalink: /media/:name/
 
 defaults:
   - scope:
@@ -87,6 +91,11 @@ defaults:
       type: papers
     values:
       layout: paper
+  - scope:
+      path: ""
+      type: talks
+    values:
+      layout: talk
   - scope:
       path: ""
       type: posts

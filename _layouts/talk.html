@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{%- comment -%} A talk's own page, at /media/<file name>/, so each talk has a link to share. {%- endcomment -%}
+<div class="wrap talk-page">
+  <p class="crumb"><a href="{{ '/media/' | relative_url }}#talks">← All talks</a></p>
+  <article class="talk talk-single" id="{{ page.slug }}">
+    {% include talk-card.html talk=page story=content single=true %}
+  </article>
+</div>
+{% include copy-buttons.html %}

@@ -17,56 +17,10 @@ description: "Talks, press coverage and a speaker kit for Xin Heng."
 <section class="wrap theme-section" id="talks" aria-labelledby="talks-heading">
   <h2 id="talks-heading">Talks</h2>
   <ul class="talk-list">
-    {%- for talk in site.data.talks.talks %}
-    <li class="talk"{% if talk.id %} id="{{ talk.id }}"{% endif %}>
-      <span class="talk-when">{{ talk.when }}</span>
-      <div class="talk-body">
-        {%- if talk.logo %}
-        <a class="talk-logo" href="{{ talk.logo_url }}"{% if talk.logo_display_height %} style="--logo-h: {{ talk.logo_display_height }}px"{% endif %}><img src="{{ talk.logo | relative_url }}" alt="{{ talk.logo_alt | default: talk.venue }}" width="{{ talk.logo_width }}" height="{{ talk.logo_height }}"></a>
-        {%- endif %}
-        <p class="talk-kind">{{ talk.kind }} · {{ talk.venue }}{% if talk.place %} · {{ talk.place }}{% endif %}</p>
-        <h3>{{ talk.headline | default: talk.title }}</h3>
-        {%- if talk.story %}
-        <div class="talk-story">{{ talk.story | markdownify }}</div>
-        {%- endif %}
-        {%- if talk.photos %}
-        <div class="talk-photos">
-          {%- for photo in talk.photos %}
-          {%- assign ratio = photo.width | times: 1.0 | divided_by: photo.height | round: 3 %}
-          <figure style="--ratio: {{ ratio }}">
-            <a href="{{ photo.src | relative_url }}"><img src="{{ photo.src | relative_url }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy"></a>
-            {%- if photo.caption %}
-            <figcaption>{{ photo.caption }}</figcaption>
-            {%- endif %}
-          </figure>
-          {%- endfor %}
-        </div>
-        {%- endif %}
-        {%- assign n_papers = talk.papers | size %}
-        {%- assign has_slides = false %}{% if talk.slides and talk.slides != "" %}{% assign has_slides = true %}{% endif %}
-        {%- assign has_video = false %}{% if talk.video and talk.video != "" %}{% assign has_video = true %}{% endif %}
-        {%- if n_papers > 0 or has_slides or has_video %}
-        <p class="links">
-          {%- assign sep = false %}
-          {%- if n_papers == 1 %}<a href="{{ '/papers/' | append: talk.papers.first | append: '/' | relative_url }}">Paper</a>{% assign sep = true %}
-          {%- elsif n_papers > 1 %}Papers:
-          {%- for slug in talk.papers %}
-          {%- assign paper_url = '/papers/' | append: slug | append: '/' %}
-          {%- assign paper_doc = site.papers | where: "url", paper_url | first %}
-          {%- unless forloop.first %}<span aria-hidden="true"> ·</span>{% endunless %} <a href="{{ paper_url | relative_url }}">{{ paper_doc.title | split: ":" | first }}</a>
-          {%- endfor %}{% assign sep = true %}
-          {%- endif %}
-          {%- if has_slides %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.slides }}">Slides</a>{% assign sep = true %}{% endif %}
-          {%- if has_video %}{% if sep %}<span aria-hidden="true"> · </span>{% endif %}<a href="{{ talk.video }}">Video</a>{% endif %}
-        </p>
-        {%- endif %}
-        {%- if talk.abstract %}
-        <details>
-          <summary>Talk abstract</summary>
-          <p>{{ talk.abstract }}</p>
-        </details>
-        {%- endif %}
-      </div>
+    {%- assign talks = site.talks | sort: "order" %}
+    {%- for talk in talks %}
+    <li class="talk" id="{{ talk.slug }}">
+      {% include talk-card.html talk=talk story=talk.content %}
     </li>
     {%- endfor %}
   </ul>
@@ -98,15 +52,4 @@ description: "Talks, press coverage and a speaker kit for Xin Heng."
   <p class="small"><a href="{{ site.author.photo | relative_url }}" download>Download headshot</a></p>
   {%- endif %}
 </section>
-<script>
-  document.querySelectorAll("[data-copy]").forEach(function (button) {
-    var label = button.textContent;
-    button.addEventListener("click", function () {
-      var text = document.getElementById(button.dataset.copy).textContent;
-      navigator.clipboard.writeText(text).then(function () {
-        button.textContent = "Copied";
-        setTimeout(function () { button.textContent = label; }, 1500);
-      });
-    });
-  });
-</script>
+{% include copy-buttons.html %}
